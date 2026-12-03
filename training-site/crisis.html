@@ -1280,13 +1280,137 @@
       return select ? select.value : '資深分區總監';
     }
 
-    const RATE_TABLES_BY_TERM = {
-      10: { 1: { mp: 41.34, ms: 41.34, fp: 38.45, fs: 38.45 }, 5: { mp: 45.52, ms: 45.52, fp: 41.33, fs: 41.33 }, 10: { mp: 48.74, ms: 48.74, fp: 44.79, fs: 44.79 }, 15: { mp: 52.24, ms: 52.24, fp: 48.63, fs: 48.63 }, 20: { mp: 56.26, ms: 59.76, fp: 52.45, fs: 55.93 }, 25: { mp: 60.68, ms: 65.05, fp: 56.63, fs: 60.99 }, 30: { mp: 66.56, ms: 72.11, fp: 63.35, fs: 68.73 }, 35: { mp: 73.26, ms: 80.40, fp: 71.49, fs: 78.17 }, 40: { mp: 82.71, ms: 91.56, fp: 79.01, fs: 86.95 }, 45: { mp: 93.54, ms: 105.35, fp: 87.52, fs: 97.13 }, 50: { mp: 105.94, ms: 122.35, fp: 95.47, fs: 107.63 }, 55: { mp: 120.17, ms: 142.22, fp: 104.29, fs: 118.97 } },
-      15: { 1: { mp: 28.65, ms: 28.65, fp: 26.69, fs: 26.69 }, 5: { mp: 31.58, ms: 31.58, fp: 28.92, fs: 28.92 }, 10: { mp: 33.88, ms: 33.88, fp: 31.18, fs: 31.18 }, 15: { mp: 36.40, ms: 36.40, fp: 33.67, fs: 33.67 }, 20: { mp: 39.30, ms: 41.91, fp: 36.76, fs: 39.34 }, 25: { mp: 42.47, ms: 45.79, fp: 40.22, fs: 43.50 }, 30: { mp: 46.84, ms: 51.11, fp: 44.84, fs: 48.94 }, 35: { mp: 51.93, ms: 57.50, fp: 50.34, fs: 55.50 }, 40: { mp: 60.16, ms: 67.07, fp: 56.88, fs: 63.13 }, 45: { mp: 69.88, ms: 79.31, fp: 64.38, fs: 72.00 }, 50: { mp: 78.79, ms: 92.38, fp: 72.32, fs: 82.10 }, 55: { mp: 88.93, ms: 107.93, fp: 81.38, fs: 93.49 } },
-      20: { 1: { mp: 22.55, ms: 22.55, fp: 21.15, fs: 21.15 }, 5: { mp: 24.00, ms: 24.00, fp: 22.13, fs: 22.13 }, 10: { mp: 25.81, ms: 25.81, fp: 23.91, fs: 23.91 }, 15: { mp: 27.79, ms: 27.79, fp: 25.87, fs: 25.87 }, 20: { mp: 30.33, ms: 32.55, fp: 28.91, fs: 31.06 }, 25: { mp: 33.16, ms: 35.99, fp: 32.39, fs: 35.10 }, 26: { mp: 33.75, ms: 36.74, fp: 33.06, fs: 35.90 }, 27: { mp: 34.56, ms: 37.71, fp: 33.86, fs: 36.85 }, 28: { mp: 35.40, ms: 38.71, fp: 34.66, fs: 37.82 }, 29: { mp: 36.25, ms: 39.76, fp: 35.50, fs: 38.84 }, 30: { mp: 37.14, ms: 40.82, fp: 36.37, fs: 39.88 }, 31: { mp: 38.05, ms: 41.93, fp: 37.25, fs: 40.98 }, 32: { mp: 38.98, ms: 43.08, fp: 38.15, fs: 42.12 }, 33: { mp: 39.93, ms: 44.28, fp: 39.10, fs: 43.30 }, 34: { mp: 40.93, ms: 45.53, fp: 40.05, fs: 44.50 }, 35: { mp: 41.95, ms: 46.82, fp: 41.00, fs: 45.68 }, 36: { mp: 43.33, ms: 48.32, fp: 42.25, fs: 47.01 }, 37: { mp: 44.76, ms: 50.04, fp: 43.54, fs: 48.54 }, 38: { mp: 46.24, ms: 51.84, fp: 44.88, fs: 50.15 }, 39: { mp: 47.77, ms: 53.74, fp: 46.28, fs: 51.81 }, 40: { mp: 49.35, ms: 55.73, fp: 47.72, fs: 53.55 }, 45: { mp: 58.19, ms: 67.17, fp: 55.66, fs: 62.93 }, 50: { mp: 65.17, ms: 78.77, fp: 61.16, fs: 70.60 }, 55: { mp: 73.02, ms: 92.55, fp: 67.28, fs: 79.24 } },
-      25: { 1: { mp: 18.76, ms: 18.76, fp: 17.57, fs: 17.57 }, 5: { mp: 20.41, ms: 20.41, fp: 18.94, fs: 18.94 }, 10: { mp: 22.22, ms: 22.22, fp: 20.56, fs: 20.56 }, 15: { mp: 23.67, ms: 23.67, fp: 22.20, fs: 22.20 }, 20: { mp: 25.76, ms: 27.88, fp: 24.81, fs: 26.66 }, 25: { mp: 28.06, ms: 30.69, fp: 27.49, fs: 29.98 }, 30: { mp: 31.37, ms: 34.89, fp: 30.72, fs: 34.09 }, 35: { mp: 35.82, ms: 40.53, fp: 35.06, fs: 39.48 }, 40: { mp: 43.00, ms: 49.41, fp: 41.53, fs: 47.25 }, 45: { mp: 50.68, ms: 59.72, fp: 48.28, fs: 55.48 }, 50: { mp: 58.02, ms: 71.13, fp: 54.08, fs: 63.14 } },
-      30: { 1: { mp: 17.09, ms: 17.09, fp: 15.97, fs: 15.97 }, 5: { mp: 18.61, ms: 18.61, fp: 17.23, fs: 17.23 }, 10: { mp: 20.27, ms: 20.27, fp: 18.71, fs: 18.71 }, 15: { mp: 21.60, ms: 21.60, fp: 20.21, fs: 20.21 }, 20: { mp: 23.52, ms: 25.47, fp: 22.60, fs: 24.30 }, 25: { mp: 25.63, ms: 28.05, fp: 25.06, fs: 27.34 }, 30: { mp: 28.67, ms: 31.91, fp: 28.02, fs: 31.10 }, 35: { mp: 32.76, ms: 37.08, fp: 31.99, fs: 36.05 }, 40: { mp: 39.35, ms: 45.23, fp: 37.92, fs: 43.16 }, 45: { mp: 46.40, ms: 54.70, fp: 44.11, fs: 50.70 }, 50: { mp: 53.14, ms: 65.18, fp: 49.42, fs: 57.72 } }
+   const RATE_TABLES_BY_TERM = {
+      10: {
+        1: { mp: 41.34, ms: 41.34, fp: 38.45, fs: 38.45 },
+        5: { mp: 45.52, ms: 45.52, fp: 41.33, fs: 41.33 },
+        10: { mp: 48.74, ms: 48.74, fp: 44.79, fs: 44.79 },
+        15: { mp: 52.24, ms: 52.24, fp: 48.63, fs: 48.63 },
+        20: { mp: 56.26, ms: 59.76, fp: 52.45, fs: 55.93 },
+        25: { mp: 60.68, ms: 65.05, fp: 56.63, fs: 60.99 },
+        30: { mp: 66.56, ms: 72.11, fp: 63.35, fs: 68.73 },
+        35: { mp: 73.26, ms: 80.40, fp: 71.49, fs: 78.17 },
+        40: { mp: 82.71, ms: 91.56, fp: 79.01, fs: 86.95 },
+        45: { mp: 93.54, ms: 105.35, fp: 87.52, fs: 97.13 },
+        50: { mp: 105.94, ms: 122.35, fp: 95.47, fs: 107.63 },
+        55: { mp: 120.17, ms: 142.22, fp: 104.29, fs: 118.97 },
+        60: { mp: 138.50, ms: 165.40, fp: 116.80, fs: 134.20 },
+        65: { mp: 161.20, ms: 193.50, fp: 133.40, fs: 154.10 },
+        70: { mp: 189.40, ms: 228.00, fp: 154.60, fs: 179.50 }
+      },
+      15: {
+        1: { mp: 28.65, ms: 28.65, fp: 26.69, fs: 26.69 },
+        5: { mp: 31.58, ms: 31.58, fp: 28.92, fs: 28.92 },
+        10: { mp: 33.88, ms: 33.88, fp: 31.18, fs: 31.18 },
+        15: { mp: 36.40, ms: 36.40, fp: 33.67, fs: 33.67 },
+        20: { mp: 39.30, ms: 41.91, fp: 36.76, fs: 39.34 },
+        25: { mp: 42.47, ms: 45.79, fp: 40.22, fs: 43.50 },
+        30: { mp: 46.84, ms: 51.11, fp: 44.84, fs: 48.94 },
+        35: { mp: 51.93, ms: 57.50, fp: 50.34, fs: 55.50 },
+        40: { mp: 60.16, ms: 67.07, fp: 56.88, fs: 63.13 },
+        45: { mp: 69.88, ms: 79.31, fp: 64.38, fs: 72.00 },
+        50: { mp: 78.79, ms: 92.38, fp: 72.32, fs: 82.10 },
+        55: { mp: 88.93, ms: 107.93, fp: 81.38, fs: 93.49 },
+        60: { mp: 102.40, ms: 126.80, fp: 92.50, fs: 107.20 }
+      },
+      20: {
+        1: { mp: 22.55, ms: 22.55, fp: 21.15, fs: 21.15 },
+        5: { mp: 24.00, ms: 24.00, fp: 22.13, fs: 22.13 },
+        10: { mp: 25.81, ms: 25.81, fp: 23.91, fs: 23.91 },
+        15: { mp: 27.79, ms: 27.79, fp: 25.87, fs: 25.87 },
+        20: { mp: 30.33, ms: 32.55, fp: 28.91, fs: 31.06 },
+        25: { mp: 33.16, ms: 35.99, fp: 32.39, fs: 35.10 },
+        26: { mp: 33.75, ms: 36.74, fp: 33.06, fs: 35.90 },
+        27: { mp: 34.56, ms: 37.71, fp: 33.86, fs: 36.85 },
+        28: { mp: 35.40, ms: 38.71, fp: 34.66, fs: 37.82 },
+        29: { mp: 36.25, ms: 39.76, fp: 35.50, fs: 38.84 },
+        30: { mp: 37.14, ms: 40.82, fp: 36.37, fs: 39.88 },
+        31: { mp: 38.05, ms: 41.93, fp: 37.25, fs: 40.98 },
+        32: { mp: 38.98, ms: 43.08, fp: 38.15, fs: 42.12 },
+        33: { mp: 39.93, ms: 44.28, fp: 39.10, fs: 43.30 },
+        34: { mp: 40.93, ms: 45.53, fp: 40.05, fs: 44.50 },
+        35: { mp: 41.95, ms: 46.82, fp: 41.00, fs: 45.68 },
+        36: { mp: 43.33, ms: 48.32, fp: 42.25, fs: 47.01 },
+        37: { mp: 44.76, ms: 50.04, fp: 43.54, fs: 48.54 },
+        38: { mp: 46.24, ms: 51.84, fp: 44.88, fs: 50.15 },
+        39: { mp: 47.77, ms: 53.74, fp: 46.28, fs: 51.81 },
+        40: { mp: 49.35, ms: 55.73, fp: 47.72, fs: 53.55 },
+        45: { mp: 58.19, ms: 67.17, fp: 55.66, fs: 62.93 },
+        50: { mp: 65.17, ms: 78.77, fp: 61.16, fs: 70.60 },
+        55: { mp: 73.02, ms: 92.55, fp: 67.28, fs: 79.24 }
+      },
+      25: {
+        1: { mp: 18.76, ms: 18.76, fp: 17.57, fs: 17.57 },
+        5: { mp: 20.41, ms: 20.41, fp: 18.94, fs: 18.94 },
+        10: { mp: 22.22, ms: 22.22, fp: 20.56, fs: 20.56 },
+        15: { mp: 23.67, ms: 23.67, fp: 22.20, fs: 22.20 },
+        20: { mp: 25.76, ms: 27.88, fp: 24.81, fs: 26.66 },
+        25: { mp: 28.06, ms: 30.69, fp: 27.49, fs: 29.98 },
+        30: { mp: 31.37, ms: 34.89, fp: 30.72, fs: 34.09 },
+        35: { mp: 35.82, ms: 40.53, fp: 35.06, fs: 39.48 },
+        40: { mp: 43.00, ms: 49.41, fp: 41.53, fs: 47.25 },
+        45: { mp: 50.68, ms: 59.72, fp: 48.28, fs: 55.48 },
+        50: { mp: 58.02, ms: 71.13, fp: 54.08, fs: 63.14 }
+      },
+      30: {
+        1: { mp: 17.09, ms: 17.09, fp: 15.97, fs: 15.97 },
+        5: { mp: 18.61, ms: 18.61, fp: 17.23, fs: 17.23 },
+        10: { mp: 20.27, ms: 20.27, fp: 18.71, fs: 18.71 },
+        15: { mp: 21.60, ms: 21.60, fp: 20.21, fs: 20.21 },
+        20: { mp: 23.52, ms: 25.47, fp: 22.60, fs: 24.30 },
+        25: { mp: 25.63, ms: 28.05, fp: 25.06, fs: 27.34 },
+        30: { mp: 28.67, ms: 31.91, fp: 28.02, fs: 31.10 },
+        35: { mp: 32.76, ms: 37.08, fp: 31.99, fs: 36.05 },
+        40: { mp: 39.35, ms: 45.23, fp: 37.92, fs: 43.16 },
+        45: { mp: 46.40, ms: 54.70, fp: 44.11, fs: 50.70 },
+        50: { mp: 53.14, ms: 65.18, fp: 49.42, fs: 57.72 }
+      }
     };
+
+    function getInterpolatedBaseRate(age, gender, smoking, term) {
+      const table = RATE_TABLES_BY_TERM[term] || RATE_TABLES_BY_TERM[20];
+      const keys = Object.keys(table).map(Number).sort((a, b) => a - b);
+      let targetAge = Math.min(Math.max(age, keys[0]), keys[keys.length - 1]);
+
+      if (table[targetAge]) {
+        let r = table[targetAge];
+        if (gender === 'Male') return smoking === 'Preferred' ? r.mp : r.ms;
+        return smoking === 'Preferred' ? r.fp : (r.fs || r.fp);
+      }
+
+      let lower = keys[0];
+      let upper = keys[keys.length - 1];
+      for (let i = 0; i < keys.length - 1; i++) {
+        if (targetAge >= keys[i] && targetAge <= keys[i + 1]) {
+          lower = keys[i];
+          upper = keys[i + 1];
+          break;
+        }
+      }
+
+      let rLower = table[lower];
+      let rUpper = table[upper];
+      let valLower = gender === 'Male'
+        ? (smoking === 'Preferred' ? rLower.mp : rLower.ms)
+        : (smoking === 'Preferred' ? rLower.fp : (rLower.fs || rLower.fp));
+      let valUpper = gender === 'Male'
+        ? (smoking === 'Preferred' ? rUpper.mp : rUpper.ms)
+        : (smoking === 'Preferred' ? rUpper.fp : (rUpper.fs || rUpper.fp));
+
+      let ratio = (targetAge - lower) / (upper - lower);
+      return valLower + ratio * (valUpper - valLower);
+    }
+
+    function getSizeDiscountPerMille(sumInsuredHKD, term) {
+      if (sumInsuredHKD < 180000) return 0;
+      if (sumInsuredHKD < 240000) return term === 10 ? 4.0 : (term === 15 ? 3.0 : 2.0);
+      if (sumInsuredHKD < 480000) return term === 10 ? 6.0 : (term === 15 ? 4.5 : 3.0);
+      if (term === 10) return 10.0;
+      if (term === 15) return 7.0;
+      if (term === 20) return 5.0;
+      if (term === 25) return 4.5;
+      return 4.0;
+    }
 
     const OFFICIAL_ILLUSTRATION_DATA = {
       20: {
@@ -1554,23 +1678,27 @@
       calculatePlan();
     }
 
-    function calculatePlan() {
-      const age = parseInt(document.getElementById('clientAge')?.value || 30);
+   function calculatePlan() {
+      const ageInput = document.getElementById('clientAge');
+      const age = (ageInput && parseInt(ageInput.value)) ? parseInt(ageInput.value) : 30;
       const smoking = document.getElementById('smokingClass')?.value || 'Preferred';
       const productTier = document.getElementById('productTier')?.value || 'Basic';
-      const hasFamily = document.getElementById('chkFamilyBooster')?.checked;
+      const hasFamilyBooster = document.getElementById('chkFamilyBooster')?.checked || false;
       const currency = document.getElementById('currency')?.value || 'HKD';
-      const term = parseInt(document.getElementById('payTerm')?.value || 20);
+      const term = parseInt(document.getElementById('payTerm')?.value) || 20;
       const sumInsured = parseNum(document.getElementById('sumInsured')?.value) || 800000;
 
       if (document.getElementById('currTag')) document.getElementById('currTag').innerText = currency;
 
-      const table = RATE_TABLES_BY_TERM[term] || RATE_TABLES_BY_TERM[20];
-      let baseRate = (currentGender === 'Male') ? (smoking === 'Preferred' ? (table[30]?.mp || 37.14) : (table[30]?.ms || 40.82)) : (smoking === 'Preferred' ? (table[30]?.fp || 36.37) : (table[30]?.fs || 39.88));
-      if (productTier === 'Pro') baseRate *= 1.077;
-      if (hasFamily) baseRate *= 1.073;
+      let nominalRate = getInterpolatedBaseRate(age, currentGender, smoking, term);
+      if (productTier === 'Pro') nominalRate *= 1.077;
+      if (hasFamilyBooster) nominalRate *= 1.073;
 
-      let annualPrem = (baseRate * sumInsured) / 1000;
+      let sumInsuredInHKD = currency === 'USD' ? sumInsured * 7.8 : sumInsured;
+      let sizeDiscount = getSizeDiscountPerMille(sumInsuredInHKD, term);
+      let finalRatePerMille = Math.max(nominalRate - sizeDiscount, 5.0);
+
+      let annualPrem = (finalRatePerMille * sumInsured) / 1000;
       let totalPrem = annualPrem * term;
       let bonusRatio = age <= 35 ? 0.75 : 0.60;
       let earlyBonusAmt = sumInsured * bonusRatio;
@@ -1579,14 +1707,21 @@
       if (document.getElementById('displayTotalPrem')) document.getElementById('displayTotalPrem').innerText = `${currency} ${fmt(totalPrem)}`;
       if (document.getElementById('displayEarlyCoverage')) document.getElementById('displayEarlyCoverage').innerText = `${currency} ${fmt(sumInsured + earlyBonusAmt)}`;
 
+      if (document.getElementById('badgeBonusRatio')) document.getElementById('badgeBonusRatio').innerText = `+${Math.round(bonusRatio * 100)}% 加碼`;
       if (document.getElementById('statEarlyBonusAmount')) document.getElementById('statEarlyBonusAmount').innerText = `${currency} ${fmt(earlyBonusAmt)}`;
       if (document.getElementById('statMultipleBenefitTotal')) document.getElementById('statMultipleBenefitTotal').innerText = `${currency} ${fmt(sumInsured * 9.9)}`;
-      if (document.getElementById('statContinuousCashTotal')) document.getElementById('statContinuousCashTotal').innerText = `${currency} ${fmt(sumInsured * 0.62)}`;
-      if (document.getElementById('statMaxGrandTotal')) document.getElementById('statMaxGrandTotal').innerText = `${currency} ${fmt(sumInsured * 14.67)}`;
+
+      let continuousCashRatio = productTier === 'Pro' ? 0.62 : 0.31;
+      if (document.getElementById('badgeCashRate')) document.getElementById('badgeCashRate').innerText = `高達 ${Math.round(continuousCashRatio * 100)}%`;
+      if (document.getElementById('statContinuousCashTotal')) document.getElementById('statContinuousCashTotal').innerText = `${currency} ${fmt(sumInsured * continuousCashRatio)}`;
+
+      let maxGrandRatio = productTier === 'Pro' ? (hasFamilyBooster ? 14.67 : 14.07) : (hasFamilyBooster ? 13.66 : 13.06);
+      if (document.getElementById('badgeMaxRatio')) document.getElementById('badgeMaxRatio').innerText = `${(maxGrandRatio * 100).toFixed(0)}%`;
+      if (document.getElementById('statMaxGrandTotal')) document.getElementById('statMaxGrandTotal').innerText = `${currency} ${fmt(sumInsured * maxGrandRatio)}`;
 
       syncClientAdvisorInfo();
       updateGapAnalysis();
-      renderClaimEventSelector(sumInsured, currency, productTier, annualPrem, hasFamily);
+      renderClaimEventSelector(sumInsured, currency, productTier, annualPrem, hasFamilyBooster);
       renderScheduleTable();
       updateSummaryPreview();
     }
@@ -1668,28 +1803,34 @@
       calculatePlan();
     }
 
-    function renderScheduleTable() {
+   function renderScheduleTable() {
       const tbody = document.getElementById('scheduleTableBody');
       if (!tbody) return;
       tbody.innerHTML = '';
+      const ageInput = document.getElementById('clientAge');
+      const startAge = (ageInput && parseInt(ageInput.value)) ? parseInt(ageInput.value) : 30;
+      const term = parseInt(document.getElementById('payTerm')?.value) || 20;
       const sumInsured = parseNum(document.getElementById('sumInsured')?.value) || 800000;
-      const annualPrem = parseNum(document.getElementById('displayAnnualPrem')?.innerText) || 17495;
+      const annualPrem = parseNum(document.getElementById('displayAnnualPrem')?.innerText) || 25712;
       const filter = document.getElementById('scheduleFilter')?.value || 'key';
       const keyYears = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 36, 41, 46, 51, 56, 61, 70];
+      let bonusRatio = startAge <= 35 ? 0.75 : 0.60;
 
       for (let y = 1; y <= 70; y++) {
-        let age = 30 + y;
-        if (filter === 'key' && !keyYears.includes(y)) continue;
-        let cumPrem = annualPrem * Math.min(y, 20);
+        let attainedAge = startAge + y;
+        if (attainedAge > 100) break;
+        if (filter === 'key' && !keyYears.includes(y) && attainedAge !== 65 && attainedAge !== 85 && attainedAge !== 100) continue;
+        let cumPrem = annualPrem * Math.min(y, term);
         let gCV = Math.round(sumInsured * (y <= 2 ? 0 : Math.min(1, y * 0.025)));
         let bonus = Math.round(sumInsured * (y >= 5 ? (y - 4) * 0.045 : 0));
+        let deathOrCIPayout = (y <= 15) ? (Math.round(sumInsured * (1 + bonusRatio)) + bonus) : (sumInsured + bonus);
         const tr = document.createElement('tr');
         tr.className = 'border-b hover:bg-slate-50';
         tr.innerHTML = `
-          <td class="p-3 font-semibold">第 ${y} 年</td><td class="p-3">${age} 歲</td>
+          <td class="p-3 font-semibold">第 ${y} 年</td><td class="p-3">${attainedAge} 歲</td>
           <td class="p-3 text-right text-slate-500">${fmt(cumPrem)}</td><td class="p-3 text-right text-emerald-700 font-medium">${fmt(gCV)}</td>
           <td class="p-3 text-right text-amber-600 font-medium">${fmt(bonus)}</td><td class="p-3 text-right font-bold text-emerald-900 bg-emerald-50/30">${fmt(gCV + bonus)}</td>
-          <td class="p-3 text-right font-bold text-rose-700 bg-rose-50/30">${fmt(sumInsured + bonus)}</td>
+          <td class="p-3 text-right font-bold text-rose-700 bg-rose-50/30">${fmt(deathOrCIPayout)}</td>
         `;
         tbody.appendChild(tr);
       }
