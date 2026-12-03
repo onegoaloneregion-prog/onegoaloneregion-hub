@@ -169,7 +169,7 @@ window.submitLogin = async function() {
 
         if (found) {
             if (found.status === 'pending') { alert('⌛ 您的帳號正在等待管理員審批，請稍候！'); return; }
-            if (found.status === 'suspended') { alert('❌ 您的帳號已被停權，請聯絡管理員為您恢復權限！'); return; }
+            if (found.status === 'suspended') { alert('❌ 錯誤，請聯絡管理員！'); return; }
 
             // 🔑 檢查是否需要強制更改密碼（臨時密碼登入）
             if (found.mustChangePass === true) {
