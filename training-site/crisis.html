@@ -1184,9 +1184,9 @@
 
     <!-- 頁底備註 (主頁面用) -->
     <div class="text-[11px] text-slate-400 leading-normal space-y-1 pb-10 no-print">
-      <p>* 重要備註：本策劃書所載之《危疾應援保》/《危疾應援保（升級版）》資料乃參考富衛人壽保險（澳門）股份有限公司之產品小冊子、內部培訓手冊及利益說明文件（Policy Illustration）精確編製[cite: 216, 248]。</p>
-      <p>* 保費率並非保證，富衛保留不時檢討及調整保費之權利，但保費不會隨受保人年齡增長而按年遞增[cite: 258]。分紅部分（特別紅利）為非保證，實際派發以富衛人壽之官方建議書為準[cite: 266]。</p>
-      <p>* 本系統供理財顧問向客戶做產品結構說明與財務測算之用，所有賠償均受保單條款及相關疾病定義約束[cite: 248]。</p>
+      <p>* 重要備註：本策劃書所載之《危疾應援保》/《危疾應援保（升級版）》資料乃參考富衛人壽保險（澳門）股份有限公司之產品小冊子、內部培訓手冊及利益說明文件（Policy Illustration）精確編製。</p>
+      <p>* 保費率並非保證，富衛保留不時檢討及調整保費之權利，但保費不會隨受保人年齡增長而按年遞增。分紅部分（特別紅利）為非保證，實際派發以富衛人壽之官方建議書為準。</p>
+      <p>* 本系統供理財顧問向客戶做產品結構說明與財務測算之用，所有賠償均受保單條款及相關疾病定義約束。</p>
     </div>
   </main>
 
@@ -1749,6 +1749,66 @@
       }
     }
 
+    // 通用動態精算引擎：支援任意年齡 (1-70歲)、性別、供款期 (10-30年)、常規/升級版及情景測試
+    function getProjectedPolicyValues(year, startAge, gender, term, sumInsured, productTier, scenario = 'base') {
+      const attainedAge = startAge + year;
+      if (attainedAge > 100) return [0, 0];
+
+      const termTable = OFFICIAL_ILLUSTRATION_DATA[term] || OFFICIAL_ILLUSTRATION_DATA[20];
+      const genderList = (termTable && termTable[gender]) ? termTable[gender] : OFFICIAL_ILLUSTRATION_DATA[20]['Male'];
+      const scale500k = sumInsured / 500000;
+
+      function getBase30Row(targetYear) {
+        if (targetYear <= 1) return [0, 0];
+        if (targetYear <= 70) return genderList[targetYear - 1] || [0, 0];
+        const last = genderList[69];
+        const prev = genderList[68];
+        const growthRate = prev[1] > 0 ? (last[1] / prev[1]) : 1.066;
+        return [500000, last[1] * Math.pow(growthRate, targetYear - 70)];
+      }
+
+      // 1. 保證現金價值 (GCV)：基於「到達年齡責任準備金」模型
+      let gCV = 0;
+      const fullGuaranteeAge = productTier === 'Pro' ? 81 : 86;
+      const proGcvMultiplier = productTier === 'Pro' ? 1.095 : 1.0;
+
+      if (year <= 2) {
+        gCV = 0;
+      } else if (attainedAge >= fullGuaranteeAge) {
+        gCV = sumInsured;
+      } else if (year >= term) {
+        const mappedYear = Math.max(attainedAge - 30 + (86 - fullGuaranteeAge), 3);
+        const baseGcv = getBase30Row(mappedYear)[0];
+        gCV = Math.min(baseGcv * scale500k * proGcvMultiplier, sumInsured);
+      } else {
+        const targetPaidUpAge = startAge + term;
+        const targetMappedYear = Math.max(targetPaidUpAge - 30 + (86 - fullGuaranteeAge), term);
+        const targetPaidUpGcv = Math.min(getBase30Row(targetMappedYear)[0] * scale500k * proGcvMultiplier, sumInsured);
+
+        const baseAtTerm = getBase30Row(term)[0] || 1;
+        const baseAtYear = getBase30Row(year)[0];
+        const progressRatio = baseAtYear / baseAtTerm;
+        gCV = targetPaidUpGcv * progressRatio;
+      }
+
+      // 2. 非保證特別紅利 (Special Bonus)：基於「保單滾存年期 × 資產份額費率比」
+      let bonus = 0;
+      if (year >= 5) {
+        const baseBonus500k = getBase30Row(year)[1];
+        const clientGrossRate = getExactOfficialRate(startAge, gender, 'Preferred', term, 'HKD', productTier, false);
+        const base30GrossRate = getExactOfficialRate(30, gender, 'Preferred', term, 'HKD', 'Basic', false);
+        const premiumAssetRatio = clientGrossRate / base30GrossRate;
+
+        const durationDrift = 1 + Math.max(year - 15, 0) * 0.0012 * (premiumAssetRatio - 1);
+        bonus = baseBonus500k * scale500k * premiumAssetRatio * durationDrift;
+      }
+
+      if (scenario === 'pessimistic') bonus *= 0.24;
+      else if (scenario === 'optimistic') bonus *= 2.23;
+
+      return [Math.round(gCV), Math.round(bonus)];
+    }
+
    // 基準投保額：HKD 500,000（30歲非吸煙優惠保費，第1至70保單年度 [保證現金價值, 非保證特別紅利]）
     const OFFICIAL_ILLUSTRATION_DATA = {
       10: {
@@ -2217,72 +2277,24 @@
       calculatePlan();
     }
 
-  function renderScheduleTable() {
-      const tbody = document.getElementById('scheduleTableBody');
-      if (!tbody) return;
-      tbody.innerHTML = '';
-
-      const ageInput = document.getElementById('clientAge');
-      const startAge = (ageInput && parseInt(ageInput.value)) ? parseInt(ageInput.value) : 30;
-      const term = parseInt(document.getElementById('payTerm')?.value) || 20;
-      const sumInsured = parseNum(document.getElementById('sumInsured')?.value) || 800000;
-      const annualPrem = parseNum(document.getElementById('displayAnnualPrem')?.innerText) || 25712;
-      const filter = document.getElementById('scheduleFilter')?.value || 'key';
-
-      const keyYears = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 36, 41, 46, 51, 56, 61, 66, 70];
-      const termTable = OFFICIAL_ILLUSTRATION_DATA[term] || OFFICIAL_ILLUSTRATION_DATA[20];
-      const genderList = (termTable && termTable[currentGender]) ? termTable[currentGender] : OFFICIAL_ILLUSTRATION_DATA[20]['Male'];
-      const scale = sumInsured / 500000;
-      const bonusRatio = startAge <= 35 ? 0.75 : 0.60;
-
-      for (let y = 1; y <= 70; y++) {
-        let attainedAge = startAge + y;
-        if (attainedAge > 100) break;
-        if (filter === 'key' && !keyYears.includes(y) && attainedAge !== 65 && attainedAge !== 85 && attainedAge !== 100) continue;
-
-        let cumPrem = annualPrem * Math.min(y, term);
-        let rowData = genderList[y - 1] || [0, 0];
-        let gCV = Math.round(rowData[0] * scale);
-        let bonus = Math.round(rowData[1] * scale);
-        let totalSurrender = gCV + bonus;
-        let deathOrCIPayout = (y <= 15) ? (Math.round(sumInsured * (1 + bonusRatio)) + bonus) : (sumInsured + bonus);
-
-        const tr = document.createElement('tr');
-        tr.className = `border-b hover:bg-slate-50 ${y === 15 ? 'bg-orange-50/30' : ''} ${y === term ? 'bg-emerald-50/30' : ''}`;
-        tr.innerHTML = `
-          <td class="p-3 font-semibold">
-            第 ${y} 年
-            ${y <= 15 ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-rose-100 text-rose-700 font-bold">${Math.round((1 + bonusRatio) * 100)}%期</span>` : ''}
-            ${y === term ? '<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-800 font-bold">供完</span>' : ''}
-          </td>
-          <td class="p-3">${attainedAge} 歲</td>
-          <td class="p-3 text-right text-slate-500">${fmt(cumPrem)}</td>
-          <td class="p-3 text-right text-emerald-700 font-medium">${fmt(gCV)}</td>
-          <td class="p-3 text-right text-amber-600 font-medium">${fmt(bonus)}</td>
-          <td class="p-3 text-right font-bold text-emerald-900 bg-emerald-50/30">${fmt(totalSurrender)}</td>
-          <td class="p-3 text-right font-bold text-rose-700 bg-rose-50/30">${fmt(deathOrCIPayout)}</td>
-        `;
-        tbody.appendChild(tr);
-      }
-    }
-
-    function renderCashValueChart(currency, totalPrem, sumInsured) {
+ function renderCashValueChart(currency, totalPrem, sumInsured) {
       const canvas = document.getElementById('cashValueChart');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
+      const startAge = parseInt(document.getElementById('clientAge')?.value) || 30;
+      const productTier = document.getElementById('productTier')?.value || 'Basic';
       const term = parseInt(document.getElementById('payTerm')?.value) || 20;
-      const termTable = OFFICIAL_ILLUSTRATION_DATA[term] || OFFICIAL_ILLUSTRATION_DATA[20];
-      const genderList = (termTable && termTable[currentGender]) ? termTable[currentGender] : OFFICIAL_ILLUSTRATION_DATA[20]['Male'];
-      const scale = sumInsured / 500000;
+      const maxYear = Math.max(100 - startAge, 1);
 
-      const sampleYears = [1, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70];
-      const labels = ['第1年', '第5年', '第10年', '第15年', '第20年', '第25年', '第30年', '40年(70歲)', '50年(80歲)', '60年(90歲)', '70年(100歲)'];
+      const candidateYears = [1, 5, 10, 15, 20, 25, 30, 40, 50, 60, maxYear];
+      const sampleYears = [...new Set(candidateYears.filter(y => y >= 1 && y <= maxYear))].sort((a, b) => a - b);
+      const labels = sampleYears.map(y => `第${y}年(${startAge + y}歲)`);
       const totalCvData = [];
       const cumPremData = [];
 
       sampleYears.forEach(y => {
-        let rowData = genderList[y - 1] || [0, 0];
-        totalCvData.push(Math.round((rowData[0] + rowData[1]) * scale));
+        let [gCV, bonus] = getProjectedPolicyValues(y, startAge, currentGender, term, sumInsured, productTier);
+        totalCvData.push(gCV + bonus);
         cumPremData.push(Math.round((totalPrem / term) * Math.min(y, term)));
       });
 
@@ -2329,7 +2341,6 @@
         }
       });
     }
-
     window.addEventListener('DOMContentLoaded', () => {
       calculatePlan();
       filterDiseases();
