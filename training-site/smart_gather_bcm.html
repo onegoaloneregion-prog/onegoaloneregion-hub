@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智盈匯聚 (優越版) III · 財富增值與融資規劃系統</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8F7F4;
+      color: #1E293B;
+    }
+    .shadow-soft {
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FF6900;
+      cursor: pointer;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(255, 105, 0, 0.45);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 11px !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .shadow-soft {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+      section {
+        display: block !important;
+        page-break-inside: avoid;
+      }
+      #tab-2, #tab-3, #tab-4 {
+        display: none !important;
+      }
+      #tab-1 {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-orange-100 selection:text-orange-900">
+
+  <!-- 頂部專業導航欄 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
+        <!-- 左側品牌與系統名稱 -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF6900] to-[#FF8A3D] flex items-center justify-center text-white font-extrabold text-sm tracking-tight shadow-sm shrink-0">
+            FWD
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+                智盈匯聚 (優越版) III · 財富增值與融資規劃系統
+              </h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-[#FF6900] border border-orange-200/80">
+                BCM 專屬融資方案
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              整付儲蓄分紅壽險 · 港幣直觀演繹 × 美金保單高分紅潛力
+            </p>
+          </div>
+        </div>
+
+        <!-- 右側快速客戶稱謂與匯出建議書按鈕 -->
+        <div class="flex items-center gap-2.5">
+          <div class="hidden md:flex items-center bg-[#F8F7F4] border border-slate-200 rounded-xl px-3 py-1.5 text-xs">
+            <span class="text-slate-500 mr-1.5">尊貴客戶：</span>
+            <input id="clientNameInput" type="text" value="陳先生 / 陳太太" oninput="syncClientName(this.value)" class="bg-transparent font-semibold text-slate-800 w-28 focus:outline-none border-b border-transparent focus:border-[#FF6900]" placeholder="輸入客戶稱謂" />
+          </div>
+          <button onclick="prepareAndPrint()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FF6900] to-[#FF8C38] hover:from-[#e65e00] hover:to-[#f07c26] text-white font-semibold text-xs sm:text-sm shadow-md transition active:scale-95 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>匯出規劃建議書</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 四大互動分頁導航 -->
+      <nav class="flex space-x-1.5 overflow-x-auto pb-2.5 pt-0.5 scrollbar-none" aria-label="功能分頁">
+        <button id="nav-tab-1" onclick="switchTab(1)" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-[#1E293B] text-white shadow-sm cursor-pointer">
+          1. 融資槓桿與回報試算
+        </button>
+        <button id="nav-tab-2" onclick="switchTab(2)" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-[#F8F7F4] text-slate-600 hover:bg-slate-200/70 cursor-pointer">
+          2. BCM 融資條款與審批自測
+        </button>
+        <button id="nav-tab-3" onclick="switchTab(3)" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-[#F8F7F4] text-slate-600 hover:bg-slate-200/70 cursor-pointer">
+          3. 五大核心優勢與家族傳承
+        </button>
+        <button id="nav-tab-4" onclick="switchTab(4)" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-[#F8F7F4] text-slate-600 hover:bg-slate-200/70 cursor-pointer">
+          4. 三幣種表現與合規提示
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 列印專用建議書抬頭 -->
+  <div class="hidden print-only max-w-7xl mx-auto px-6 pt-4 pb-3 border-b-2 border-[#FF6900]">
+    <div class="flex justify-between items-end gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-[#FF6900]">專屬財富增值與融資規劃建議書</p>
+        <h2 class="text-2xl font-bold text-slate-900 mt-1">智盈匯聚 (優越版) III 壽險計劃 · 財富增值與融資規劃方案</h2>
+        <p class="text-xs text-slate-600 mt-1.5">
+          尊貴客戶：<span id="printClientName" class="font-bold text-slate-900">陳先生 / 陳太太</span>（投保年齡：<span id="printInsuredAge">40</span> 歲）
+        </p>
+      </div>
+      <div class="text-right text-xs text-slate-600 space-y-0.5">
+        <p>理財顧問：<span id="printAdvisorName" class="font-bold text-slate-900">富衛策劃顧問</span>（<span id="printAdvisorTitle">資深分區總監</span>）</p>
+        <p id="printAdvisorRegionWrap">所屬分區 / 團隊：<span id="printAdvisorRegion" class="font-semibold text-slate-800">One Goal One Region</span></p>
+        <p>聯絡電話 / 微信：<span id="printAdvisorContact" class="font-semibold text-slate-800">+853 6688 8888</span> ｜ 日期：<span id="printDate"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主內容區塊 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- 分頁 1：融資槓桿與回報試算（核心見客互動工具） -->
+    <!-- ===================================================================== -->
+    <section id="tab-1" class="space-y-6">
+
+      <!-- 保單貨幣與匯率折算參考橫幅 -->
+      <div class="bg-gradient-to-r from-[#1E293B] via-[#26354B] to-[#1E293B] rounded-2xl p-4 sm:p-5 text-white shadow-soft">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#FF6900] text-white">
+                港幣直觀演繹 · 美金保單高回報模型
+              </span>
+              <span class="text-xs text-slate-300">
+                第 10 年預期總價值達 <strong class="text-amber-300">155.34%</strong>（預期 IRR 4.50%）
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              見客溝通時直接以<strong class="text-white">港幣 (HKD)</strong> 規劃本金與回報，底層配置<strong class="text-amber-300">美金 (USD) 保單</strong>享受更優厚中長期分紅潛力，正式投保時按匯率折算美金保額。
+            </p>
+          </div>
+
+          <!-- 視角切換與出單美金折算參考 -->
+          <div class="flex flex-wrap items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl p-3 border border-white/15 shrink-0">
+            <div class="flex rounded-lg bg-slate-900/60 p-1 text-xs font-semibold no-print">
+              <button id="viewHKDBtn" onclick="setDisplayCurrency('HKD')" class="px-3 py-1.5 rounded-md bg-[#FF6900] text-white transition cursor-pointer">
+                港幣演繹 (HKD)
+              </button>
+              <button id="viewUSDBtn" onclick="setDisplayCurrency('USD')" class="px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition cursor-pointer">
+                折算美金 (USD)
+              </button>
+            </div>
+            <div class="text-xs border-l border-white/15 pl-3">
+              <div class="flex items-center gap-1.5 text-slate-300">
+                <span>參考匯率 1 USD =</span>
+                <input id="fxRateInput" type="number" step="0.01" min="7.5" max="8.2" value="7.85" oninput="recalculateAll()" class="w-14 px-1.5 py-0.5 rounded bg-slate-900/70 border border-white/20 text-white font-bold text-center tabular-nums focus:outline-none focus:border-[#FF6900]" />
+                <span>HKD</span>
+              </div>
+              <p class="text-[11px] text-amber-300 font-semibold mt-1 tabular-nums">
+                出單折算美金總保額：約 <span id="refUsdTotalText">USD 574,858</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 客戶提案抬頭與顧問聯絡資訊 (列印自動帶入) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft no-print">
+        <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#FF6900] shrink-0"></span>
+            <span>客戶提案抬頭與顧問聯絡資訊 (列印自動帶入)</span>
+          </h3>
+          <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-600">
+            客製化設定
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 pt-4">
+          <!-- 1. 客戶姓名 / 稱謂 -->
+          <div>
+            <label for="proposalClientNameInput" class="block text-xs font-semibold text-slate-700 mb-1.5">客戶姓名 / 稱謂</label>
+            <input id="proposalClientNameInput" type="text" oninput="syncClientName(this.value)" placeholder="例如：陳大文 先生" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-200 focus:bg-white focus:border-[#FF6900] focus:ring-2 focus:ring-orange-100 text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 outline-none transition" />
+          </div>
+
+          <!-- 2. 理財顧問姓名 -->
+          <div>
+            <label for="advisorNameInput" class="block text-xs font-semibold text-slate-700 mb-1.5">理財顧問姓名</label>
+            <input id="advisorNameInput" type="text" oninput="saveAdvisorProfile()" placeholder="例如：富衛策劃顧問" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-200 focus:bg-white focus:border-[#FF6900] focus:ring-2 focus:ring-orange-100 text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 outline-none transition" />
+          </div>
+
+          <!-- 3. 顧問職位 / 職銜 -->
+          <div>
+            <label for="advisorTitleSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">顧問職位 / 職銜</label>
+            <select id="advisorTitleSelect" onchange="saveAdvisorProfile()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-200 focus:bg-white focus:border-[#FF6900] focus:ring-2 focus:ring-orange-100 text-xs sm:text-sm font-semibold text-slate-800 outline-none transition cursor-pointer">
+              <option value="資深分區總監" selected>資深分區總監</option>
+              <option value="區域總監">區域總監</option>
+              <option value="分區經理">分區經理</option>
+              <option value="高級理財策劃顧問">高級理財策劃顧問</option>
+              <option value="理財策劃顧問">理財策劃顧問</option>
+              <option value="財富管理經理">財富管理經理</option>
+            </select>
+          </div>
+
+          <!-- 4. 所屬分區 / 團隊 -->
+          <div>
+            <label for="advisorRegionInput" class="block text-xs font-semibold text-slate-700 mb-1.5">所屬分區 / 團隊</label>
+            <input id="advisorRegionInput" type="text" oninput="saveAdvisorProfile()" placeholder="例如：One Goal One Region" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-200 focus:bg-white focus:border-[#FF6900] focus:ring-2 focus:ring-orange-100 text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 outline-none transition" />
+          </div>
+
+          <!-- 5. 顧問聯絡電話 / 微信 -->
+          <div>
+            <label for="advisorContactInput" class="block text-xs font-semibold text-slate-700 mb-1.5">顧問聯絡電話 / 微信</label>
+            <input id="advisorContactInput" type="text" oninput="saveAdvisorProfile()" placeholder="例如：+853 6688 8888" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-200 focus:bg-white focus:border-[#FF6900] focus:ring-2 focus:ring-orange-100 text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 outline-none transition" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 參數設定雙欄面板 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 no-print">
+
+        <!-- 左卡：1. 規劃方式與金額設定 -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-5 rounded-full bg-[#FF6900]"></span>
+                <span>1. 規劃方式與金額設定</span>
+              </h2>
+              <span class="text-xs font-medium text-slate-400">港幣基準輸入</span>
+            </div>
+
+            <!-- 方式 A / B 切換器（A 在左，B 在右） -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-[#F8F7F4] border border-slate-200/80">
+              <button id="modeABtn" onclick="setPlanningMode('A')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-[#FF6900] shadow-sm border border-orange-200/70 cursor-pointer">
+                方式 A：指定投入金額
+              </button>
+              <button id="modeBBtn" onclick="setPlanningMode('B')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer">
+                方式 B：指定儲蓄總額
+              </button>
+            </div>
+
+            <!-- 主金額輸入框 -->
+            <div class="bg-[#F8F7F4] rounded-xl p-4 border border-slate-200/80">
+              <div class="flex items-center justify-between mb-1.5">
+                <label id="mainAmountLabel" for="mainAmountInput" class="text-xs font-bold text-slate-700">
+                  客戶預算投入金額（港幣 HKD）
+                </label>
+                <span id="mainAmountHint" class="text-[11px] text-[#0D9488] font-semibold">
+                  自動反推保單儲蓄總額及扣優惠後實際投入
+                </span>
+              </div>
+              <div class="relative flex items-center">
+                <span class="absolute left-3.5 text-sm font-bold text-slate-400">HKD</span>
+                <input id="mainAmountInput" type="text" inputmode="numeric" value="1,000,000" oninput="handleAmountInput(this)" class="w-full pl-14 pr-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-[#FF6900] focus:ring-2 focus:ring-orange-100 text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums outline-none transition" />
+              </div>
+              <!-- 快捷金額按鈕 -->
+              <div id="quickAmountGroup" class="flex flex-wrap gap-1.5 mt-2.5">
+                <!-- 由 JS 動態生成 -->
+              </div>
+            </div>
+
+            <!-- 投保年齡與首期保費優惠方案 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="insuredAgeInput" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                  被保人投保年齡（下次生日）
+                </label>
+                <div class="relative">
+                  <input id="insuredAgeInput" type="number" min="1" max="80" value="40" oninput="recalculateAll()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-200 focus:bg-white focus:border-[#FF6900] text-sm font-bold text-slate-800 tabular-nums outline-none" />
+                  <span class="absolute right-3.5 top-2.5 text-xs font-semibold text-slate-400">歲 (1-80)</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="rebateSchemeSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                  首期保費優惠折扣方案
+                </label>
+                <select id="rebateSchemeSelect" onchange="handleRebateSchemeChange()" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-200 focus:bg-white focus:border-[#FF6900] text-xs sm:text-sm font-semibold text-slate-800 outline-none cursor-pointer">
+                  <option value="standard" selected>智盈匯聚客戶優惠 (4% / 6% / 8%)</option>
+                  <option value="enhanced">特選高階優惠方案 (4% / 8% / 10%)</option>
+                  <option value="none">無保費優惠折扣 (0%)</option>
+                  <option value="custom">自訂優惠百分比 (%)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 自訂優惠輸入列（預設隱藏） -->
+            <div id="customRebateBox" class="hidden bg-orange-50/70 border border-orange-200 rounded-xl p-3 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-700">自訂首期保費優惠折扣率：</span>
+              <div class="flex items-center gap-1.5">
+                <input id="customRebateInput" type="number" step="0.5" min="0" max="20" value="6" oninput="recalculateAll()" class="w-20 px-2.5 py-1 rounded-lg bg-white border border-orange-300 text-right text-sm font-bold text-[#FF6900] tabular-nums" />
+                <span class="text-xs font-bold text-slate-600">%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 優惠檔位說明提示 -->
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>當前適用優惠比率：<strong id="appliedRebateRateBadge" class="text-[#FF6900]">8.0%</strong><span class="text-[11px] text-slate-400 ml-1">（按保單儲蓄總額自動匹配）</span></span>
+            <span>豁免驗身限額：最高 4,000 萬港元（1-75歲）</span>
+          </div>
+        </div>
+
+        <!-- 右卡：2. BCM 銀行融資與情境模擬設定 -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-5 rounded-full bg-[#0D9488]"></span>
+                <span>2. BCM 銀行融資與壓力測試</span>
+              </h2>
+              <span class="text-xs font-semibold text-[#0D9488] bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-200/70">
+                計至萬元位 · 只供息不還本
+              </span>
+            </div>
+
+            <!-- 融資成數與最優惠利率 P -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="ltvPresetSelect" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                  銀行融資成數（佔儲蓄總額）
+                </label>
+                <select id="ltvPresetSelect" onchange="handleLtvChange()" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-200 focus:bg-white focus:border-[#0D9488] text-xs sm:text-sm font-semibold text-slate-800 outline-none cursor-pointer">
+                  <option value="69.84" selected>69.84%（首日80% × 87.3%）</option>
+                  <option value="72.00">72.00%（首日80% × 90.0%）</option>
+                  <option value="76.00">76.00%（首日80% × 95.0%）</option>
+                  <option value="custom">自訂融資成數 (%)</option>
+                </select>
+                <div id="customLtvWrap" class="hidden mt-2 flex items-center gap-2">
+                  <input id="customLtvInput" type="number" step="0.1" min="10" max="80" value="69.84" oninput="recalculateAll()" class="w-24 px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-sm font-bold text-slate-800 tabular-nums" />
+                  <span class="text-xs text-slate-500">%</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="primeRateInput" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                  BCM 最優惠利率 P（自動匹配階梯減息）
+                </label>
+                <div class="flex items-center gap-2">
+                  <div class="relative flex-1">
+                    <input id="primeRateInput" type="number" step="0.125" min="2" max="10" value="5.00" oninput="recalculateAll()" class="w-full px-3 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-200 focus:bg-white focus:border-[#0D9488] text-sm font-bold text-slate-800 tabular-nums outline-none" />
+                    <span class="absolute right-3 top-2.5 text-xs font-bold text-slate-400">%</span>
+                  </div>
+                  <div class="px-2.5 py-2 rounded-xl bg-teal-50 border border-teal-200 text-xs font-bold text-[#0D9488] whitespace-nowrap tabular-nums" id="effectiveRateBadge">
+                    實際 3.00%
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 紅利實現率滑桿 -->
+            <div class="bg-[#F8F7F4] rounded-xl p-3.5 border border-slate-200/80 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-700">預期紅利實現率模擬（敏感度分析）</span>
+                <span id="fulfilmentLabel" class="font-extrabold text-[#FF6900] tabular-nums">100%（建議書基準）</span>
+              </div>
+              <input id="fulfilmentSlider" type="range" min="60" max="110" step="5" value="100" oninput="recalculateAll()" class="w-full" />
+              <div class="flex justify-between text-[10px] text-slate-400 tabular-nums">
+                <span>保守 60%</span>
+                <span>穩健 80%</span>
+                <span>基準 100%</span>
+                <span>樂觀 110%</span>
+              </div>
+            </div>
+
+            <!-- 加息壓力測試、手續費與定期存款對比 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label for="stressRateSelect" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                  加息壓力測試
+                </label>
+                <select id="stressRateSelect" onchange="recalculateAll()" class="w-full px-2.5 py-2 rounded-xl bg-[#F8F7F4] border border-slate-200 text-xs font-bold text-slate-800 outline-none cursor-pointer">
+                  <option value="0" selected>+0.00%（現行利率）</option>
+                  <option value="0.5">+0.50%（溫和加息）</option>
+                  <option value="1.0">+1.00%（中度加息）</option>
+                  <option value="2.0">+2.00%（銀行壓測）</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="depositRateInput" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                  銀行定期年利率對比
+                </label>
+                <div class="relative">
+                  <input id="depositRateInput" type="number" step="0.25" min="0" max="8" value="2.00" oninput="recalculateAll()" class="w-full px-2.5 py-2 rounded-xl bg-[#F8F7F4] border border-slate-200 text-xs font-bold text-slate-800 tabular-nums outline-none" />
+                  <span class="absolute right-2.5 top-2 text-[11px] font-bold text-slate-400">%</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col justify-between">
+                <span class="block text-[11px] font-semibold text-slate-600 mb-1">BCM 貸款取整</span>
+                <label class="inline-flex items-center gap-2 px-2.5 py-2 rounded-xl bg-[#F8F7F4] border border-slate-200 cursor-pointer select-none">
+                  <input id="roundTenKCheckbox" type="checkbox" onchange="recalculateAll()" class="rounded text-[#0D9488] focus:ring-0 w-4 h-4 cursor-pointer" />
+                  <span class="text-xs font-semibold text-slate-700">計至萬元位</span>
+                </label>
+              </div>
+
+              <div class="flex flex-col justify-between">
+                <span class="block text-[11px] font-semibold text-slate-600 mb-1">貸款手續費 (1%)</span>
+                <label class="inline-flex items-center gap-2 px-2.5 py-2 rounded-xl bg-[#F8F7F4] border border-slate-200 cursor-pointer select-none">
+                  <input id="includeFeeCheckbox" type="checkbox" onchange="recalculateAll()" class="rounded text-[#0D9488] focus:ring-0 w-4 h-4 cursor-pointer" />
+                  <span class="text-xs font-semibold text-slate-700">計入總成本</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 低於 160 萬港元貸款提示（動態顯示） -->
+          <div id="minLoanWarning" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-xs text-amber-800 flex items-start gap-2">
+            <span class="font-bold shrink-0">溫馨提示：</span>
+            <span>BCM 保費融資最低貸款額為 <strong>HKD 1,600,000</strong>（當前試算貸款額為 <strong id="warnLoanAmtText">HKD 0</strong>），建議調高自備本金或儲蓄總額以符合銀行最低起貸門檻。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四大核心財務指標 KPI 卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1: 保單儲蓄總額 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">保單儲蓄總額（名義金額）</span>
+            <span class="w-7 h-7 rounded-lg bg-orange-50 text-[#FF6900] flex items-center justify-center text-xs font-bold">總額</span>
+          </div>
+          <p id="kpiTotalPolicy" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2 tabular-nums">
+            HKD 4,512,635
+          </p>
+          <p class="text-xs text-slate-500 mt-1.5 tabular-nums">
+            首期保費優惠回贈：<span id="kpiRebateAmt" class="font-bold text-[#FF6900]">HKD 361,011</span>
+          </p>
+        </div>
+
+        <!-- KPI 2: 客戶實際自備本金 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">客戶實際個人投入（扣優惠後）</span>
+            <span class="px-2 py-0.5 rounded-md bg-teal-50 text-[#0D9488] text-[11px] font-bold tabular-nums" id="kpiLeverageBadge">
+              4.51x 資金放大
+            </span>
+          </div>
+          <p id="kpiNetOutlay" class="text-xl sm:text-2xl font-extrabold text-[#1E293B] mt-2 tabular-nums">
+            HKD 1,001,624
+          </p>
+          <p class="text-xs text-slate-500 mt-1.5 tabular-nums">
+            客戶首期金額（未扣優惠）：<span id="kpiGrossDownpayment" class="font-bold text-slate-700">HKD 1,360,000</span>
+          </p>
+        </div>
+
+        <!-- KPI 3: BCM 銀行融資總額 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">BCM 銀行融資額</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold tabular-nums" id="kpiLoanTierBadge">
+              P - 2.00%
+            </span>
+          </div>
+          <p id="kpiBankLoan" class="text-xl sm:text-2xl font-extrabold text-[#0D9488] mt-2 tabular-nums">
+            HKD 3,150,000
+          </p>
+          <p class="text-xs text-slate-500 mt-1.5 tabular-nums">
+            每月供息約：<span id="kpiMonthlyInterest" class="font-bold text-slate-800">HKD 7,875</span>（年息 <span id="kpiEffectiveRateText">3.00%</span>）
+          </p>
+        </div>
+
+        <!-- KPI 4: 目標年期預期淨純利 -->
+        <div class="bg-gradient-to-br from-[#FF6900] to-[#FF8533] rounded-2xl p-5 text-white shadow-soft">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-orange-100">第 <span id="kpiTargetYearNum">10</span> 年扣除利息淨純利</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/20 text-white text-[11px] font-bold tabular-nums" id="kpiTotalRoiBadge">
+              總回報 +290.9%
+            </span>
+          </div>
+          <p id="kpiNetProfit" class="text-xl sm:text-2xl font-extrabold text-white mt-2 tabular-nums">
+            HKD 2,914,043
+          </p>
+          <p class="text-xs text-orange-100 mt-1.5 tabular-nums">
+            平均每年簡單回報率：<strong id="kpiAnnualRoi" class="text-white">29.09%</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- 資金槓桿結構拆解 & 目標年期互動滑桿 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">
+              資金結構槓桿拆解與目標持有年期模擬
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              拖動下方年期滑桿，即時檢視不同保單年度的退保淨值、累積利息支出及回報倍增效果
+            </p>
+          </div>
+          <div class="flex items-center gap-3 bg-[#F8F7F4] px-4 py-2.5 rounded-xl border border-slate-200/80">
+            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">目標持有年期：</span>
+            <input id="targetYearSlider" type="range" min="1" max="30" value="10" oninput="recalculateAll()" class="w-32 sm:w-44" />
+            <span class="text-sm font-extrabold text-[#FF6900] whitespace-nowrap tabular-nums">
+              第 <span id="targetYearText">10</span> 年（<span id="targetAgeText">50</span> 歲）
+            </span>
+          </div>
+        </div>
+
+        <!-- 視覺化堆疊橫條 -->
+        <div class="space-y-2">
+          <div class="w-full h-5 rounded-full overflow-hidden flex bg-slate-100 p-0.5">
+            <div id="barSelf" style="width: 22.2%" class="bg-[#1E293B] rounded-l-full transition-all duration-300" title="客戶自備本金"></div>
+            <div id="barRebate" style="width: 8%" class="bg-[#FF6900] transition-all duration-300" title="首期保費優惠"></div>
+            <div id="barLoan" style="width: 69.8%" class="bg-[#0D9488] rounded-r-full transition-all duration-300" title="BCM銀行融資"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-4 flex-wrap">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#1E293B]"></span>
+                客戶自備本金 (<strong id="barSelfPct" class="tabular-nums">22.2%</strong>)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FF6900]"></span>
+                首期保費優惠 (<strong id="barRebatePct" class="tabular-nums">8.0%</strong>)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#0D9488]"></span>
+                BCM 銀行融資 (<strong id="barLoanPct" class="tabular-nums">69.8%</strong>)
+              </span>
+            </div>
+            <span class="text-slate-500 tabular-nums">
+              第 <span id="summaryYrSpan">10</span> 年保單總退保價值：<strong id="summaryGrossSv" class="text-slate-900">HKD 7,010,074</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 三大方案淨資產增長對比圖表 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">
+              三大理財配置方案 · 扣除負債及利息後淨資產增長曲線（第 1–20 年）
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              以相同客戶自備本金為基準，直觀對比「BCM 保費融資」、「直接全額投保」與「銀行定期存款」之淨值累積差距
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1.5 text-[#FF6900]">
+              <span class="w-3 h-1 rounded-full bg-[#FF6900]"></span> BCM 保費融資淨值
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[#0D9488]">
+              <span class="w-3 h-1 rounded-full bg-[#0D9488]"></span> 直接投保 (無融資)
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-slate-500">
+              <span class="w-3 h-1 rounded-full bg-slate-400"></span> 銀行定期存款
+            </span>
+          </div>
+        </div>
+
+        <div class="relative w-full overflow-hidden rounded-xl bg-[#F8F7F4]/70 border border-slate-200/60 p-3">
+          <svg id="growthChartSvg" viewBox="0 0 820 290" class="w-full h-auto block select-none"></svg>
+        </div>
+      </div>
+
+      <!-- 完整精算明細表 -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
+        <div class="p-5 sm:px-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">
+              智盈匯聚 (優越版) III · 保費融資年度回報精算明細表
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              列示各保單年度之預期退保價值、償還銀行貸款後淨值、扣除累計利息純利潤及回報率對比
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-slate-500 bg-[#F8F7F4] px-3 py-1.5 rounded-lg border border-slate-200/80">
+            顯示單位：<strong id="tableCurrencyUnitText" class="text-slate-800">港幣 (HKD)</strong>
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs tabular-nums">
+            <thead>
+              <tr class="bg-[#F8F7F4] text-slate-600 border-b border-slate-200">
+                <th class="py-3 px-3.5 font-bold whitespace-nowrap">保單年期</th>
+                <th class="py-3 px-3 font-bold whitespace-nowrap">被保人年齡</th>
+                <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap">保單預期總價值</th>
+                <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap">客戶個人投入</th>
+                <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap">償還貸款後淨值</th>
+                <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap text-[#FF6900]">扣除利息淨純利</th>
+                <th class="py-3 px-3 font-bold text-right whitespace-nowrap text-[#FF6900]">融資總回報率</th>
+                <th class="py-3 px-3 font-bold text-right whitespace-nowrap">年均回報</th>
+                <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap text-[#0D9488]">不做融資淨值</th>
+                <th class="py-3 px-3.5 font-bold text-right whitespace-nowrap text-slate-500">銀行定存本利</th>
+              </tr>
+            </thead>
+            <tbody id="projectionTableBody" class="divide-y divide-slate-100">
+              <!-- 由 JS 動態填充 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁 2：BCM 融資條款與審批自測 -->
+    <!-- ===================================================================== -->
+    <section id="tab-2" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左側：BCM 保費融資條款一覽表 -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-5 rounded-full bg-[#0D9488]"></span>
+              <span>BCM 澳門商業銀行 · 保費融資專屬條款</span>
+            </h2>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-teal-50 text-[#0D9488]">已核准計劃</span>
+          </div>
+
+          <div class="divide-y divide-slate-100 text-xs sm:text-sm border border-slate-200/80 rounded-xl overflow-hidden">
+            <div class="grid grid-cols-3 p-3.5 bg-[#F8F7F4]">
+              <span class="font-semibold text-slate-600">核准保險計劃</span>
+              <span class="col-span-2 font-bold text-slate-900">富衛人壽（澳門）智盈匯聚 (優越版) III 壽險計劃</span>
+            </div>
+            <div class="grid grid-cols-3 p-3.5">
+              <span class="font-semibold text-slate-600">保單貨幣及成數</span>
+              <span class="col-span-2 text-slate-800">
+                港元保單：首日退保價值 <strong>90%</strong>（約保費 72%）<br />
+                美元保單：首日退保價值 <strong>87.3%</strong>（約保費 69.84%）
+              </span>
+            </div>
+            <div class="grid grid-cols-3 p-3.5 bg-[#F8F7F4]">
+              <span class="font-semibold text-slate-600">貸款貨幣與單位</span>
+              <span class="col-span-2 font-bold text-slate-800">港元 (HKD)，貸款額計至萬元位</span>
+            </div>
+            <div class="grid grid-cols-3 p-3.5">
+              <span class="font-semibold text-slate-600">階梯優惠貸款利率</span>
+              <div class="col-span-2 space-y-1 text-slate-800">
+                <p>• 貸款 HKD 160萬 – 200萬：<strong class="text-[#0D9488]">P - 1.75%</strong></p>
+                <p>• 貸款 &gt; HKD 200萬 – 1,000萬：<strong class="text-[#0D9488]">P - 2.00%</strong></p>
+                <p>• 貸款 &gt; HKD 1,000萬 – &lt; 3,000萬：<strong class="text-[#0D9488]">P - 2.25%</strong></p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 p-3.5 bg-[#F8F7F4]">
+              <span class="font-semibold text-slate-600">貸款手續費</span>
+              <span class="col-span-2 font-bold text-slate-800">按貸款金額的 1% 一次性收取</span>
+            </div>
+            <div class="grid grid-cols-3 p-3.5">
+              <span class="font-semibold text-slate-600">審批要求（二選一）</span>
+              <div class="col-span-2 space-y-1 text-slate-800">
+                <p><strong>A. 供款收入比率：</strong>供款佔收入 &lt; 50% + 壓力測試後 &lt; 60%</p>
+                <p><strong>B. 資產淨值計算：</strong>總資產淨值對比負債 ≥ 100%</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 p-3.5 bg-[#F8F7F4]">
+              <span class="font-semibold text-slate-600">還款方式</span>
+              <span class="col-span-2 font-bold text-[#FF6900]">每月只需償還利息（無需償還本金）</span>
+            </div>
+            <div class="grid grid-cols-3 p-3.5">
+              <span class="font-semibold text-slate-600">提前還款手續費</span>
+              <span class="col-span-2 font-bold text-[#0D9488]">全數豁免（部分或全部提前還款均免罰息）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：即時銀行審批資格自測器 -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft space-y-5">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-5 rounded-full bg-[#FF6900]"></span>
+              <span>BCM 銀行貸款審批資格即時評估（二選一）</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+              系統已自動帶入第 1 頁試算之融資額（<strong id="eligLoanDisplay" class="text-slate-800 tabular-nums">HKD 3,150,000</strong>）及每月供息（<strong id="eligMonthlyIntDisplay" class="text-[#FF6900] tabular-nums">HKD 7,875</strong>）
+            </p>
+          </div>
+
+          <!-- 選項 A：入息審查 DSR -->
+          <div class="rounded-xl border border-slate-200 p-4 space-y-3 bg-[#F8F7F4]/60">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-bold text-slate-800">選項 A：入息證明審批（供款與收入比率 DSR）</h3>
+              <span id="dsrStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                符合審批條件
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">客戶每月總入息 (HKD)</label>
+                <input id="monthlyIncomeInput" type="text" inputmode="numeric" value="80,000" oninput="formatAndEvalElig(this)" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold text-slate-900 tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">現有其他每月供款 (HKD)</label>
+                <input id="otherDebtMonthlyInput" type="text" inputmode="numeric" value="15,000" oninput="formatAndEvalElig(this)" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold text-slate-900 tabular-nums" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="bg-white rounded-lg p-3 border border-slate-200/80">
+                <p class="text-[11px] text-slate-500">現行利率供款佔入息（需 &lt; 50%）</p>
+                <p id="dsrCurrentText" class="text-lg font-extrabold text-emerald-600 mt-0.5 tabular-nums">28.6%</p>
+              </div>
+              <div class="bg-white rounded-lg p-3 border border-slate-200/80">
+                <p class="text-[11px] text-slate-500">加息 +2% 壓力測試（需 &lt; 60%）</p>
+                <p id="dsrStressText" class="text-lg font-extrabold text-emerald-600 mt-0.5 tabular-nums">35.2%</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 選項 B：資產淨值審查 -->
+          <div class="rounded-xl border border-slate-200 p-4 space-y-3 bg-[#F8F7F4]/60">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs sm:text-sm font-bold text-slate-800">選項 B：資產淨值審批（免入息證明路徑）</h3>
+              <span id="nwStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                符合審批條件
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">名下流動資產總值 (HKD)</label>
+                <input id="liquidAssetsInput" type="text" inputmode="numeric" value="6,000,000" oninput="formatAndEvalElig(this)" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold text-slate-900 tabular-nums" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">其他銀行負債總額 (HKD)</label>
+                <input id="otherTotalLiabInput" type="text" inputmode="numeric" value="500,000" oninput="formatAndEvalElig(this)" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-sm font-bold text-slate-900 tabular-nums" />
+              </div>
+            </div>
+
+            <div class="bg-white rounded-lg p-3 border border-slate-200/80 flex items-center justify-between">
+              <div>
+                <p class="text-[11px] text-slate-500">總資產淨值對比總負債比率（標準需 ≥ 100%）</p>
+                <p class="text-xs text-slate-600 mt-0.5 tabular-nums">
+                  總資產淨值：<strong id="netWorthValText">HKD 5,500,000</strong> ｜ 總負債：<strong id="totalLiabValText">HKD 3,650,000</strong>
+                </p>
+              </div>
+              <p id="nwRatioText" class="text-xl font-extrabold text-emerald-600 tabular-nums">150.7%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁 3：五大核心優勢與家族傳承 -->
+    <!-- ===================================================================== -->
+    <section id="tab-3" class="hidden space-y-6">
+      <!-- 「2468」產品核心密碼 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft">
+          <span class="text-3xl font-black text-[#FF6900]">2</span>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">雙重紅利增值引擎</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">由第 3 個保單週年日起派發非保證「週年紅利」及「特別紅利」，兼顧現金流與長線爆發力。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft">
+          <span class="text-3xl font-black text-[#0D9488]">4</span>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">4 年預期總回本期</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">第 4 個保單年度終結預期總現金價值即達已繳整付保費 103.12%（非保證），資金回籠極快。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft">
+          <span class="text-3xl font-black text-[#1E293B]">6</span>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">6 年保證 100% 回本</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">第 6 個保單年度終結「保證現金價值」即達已繳保費 100%，鎖定本金安全底線。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-soft">
+          <span class="text-3xl font-black text-[#FF6900]">80%</span>
+          <h3 class="text-sm font-bold text-slate-900 mt-1">首日退保價值高達 80%</h3>
+          <p class="text-xs text-slate-500 mt-1 leading-relaxed">保單生效首日即享高達已繳保費 80% 保證退保價值，完美配合銀行高成數保費融資。</p>
+        </div>
+      </div>
+
+      <!-- 保單分拆與特別紅利鎖定互動模擬 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 保單分拆傳承模擬器 -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">保單分拆選項 · 家族多代傳承模擬</h3>
+              <p class="text-xs text-slate-500 mt-0.5">由第 5 個保單週年日起可無限次行使（每年 1 次），靈活分配予多位摯愛</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-[#FF6900]">第 5 年起</span>
+          </div>
+
+          <div class="bg-[#F8F7F4] rounded-xl p-4 space-y-3 border border-slate-200/80">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-700">設定轉移至「分拆保單 B」之比例：</span>
+              <span class="font-extrabold text-[#FF6900] tabular-nums">
+                保留原保單 <span id="splitKeepPct">50%</span> ／ 分拆新保單 <span id="splitNewPct">50%</span>
+              </span>
+            </div>
+            <input id="splitSlider" type="range" min="10" max="90" step="5" value="50" oninput="updateSplitSimulation()" class="w-full" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3.5 text-xs">
+            <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-1.5">
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">原有保單 A（第一代）</span>
+              <p class="text-slate-500 pt-1">分拆後名義金額：</p>
+              <p id="splitAmtA" class="text-base font-extrabold text-slate-900 tabular-nums">HKD 2,256,318</p>
+              <p class="text-slate-500">第 10 年預期總價值：</p>
+              <p id="splitYr10A" class="text-sm font-bold text-[#0D9488] tabular-nums">HKD 3,505,037</p>
+            </div>
+            <div class="p-4 rounded-xl border border-orange-200 bg-orange-50/40 space-y-1.5">
+              <span class="px-2 py-0.5 rounded bg-[#FF6900] text-white font-bold">分拆保單 B（傳承子女）</span>
+              <p class="text-slate-500 pt-1">轉移後名義金額：</p>
+              <p id="splitAmtB" class="text-base font-extrabold text-slate-900 tabular-nums">HKD 2,256,318</p>
+              <p class="text-slate-500">第 10 年預期總價值：</p>
+              <p id="splitYr10B" class="text-sm font-bold text-[#FF6900] tabular-nums">HKD 3,505,037</p>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-600 bg-[#F8F7F4] rounded-xl p-3.5 space-y-1">
+            <p>• <strong>無限次更改被保人：</strong>第 1 個保單年度終結後可無限次更換被保人，保障年期延續至最新被保人 138 歲。</p>
+            <p>• <strong>雙後續保障機制：</strong>可預先指定「後續被保人」及「後續保單權益人」，確保保單無縫延續。</p>
+          </div>
+        </div>
+
+        <!-- 特別紅利鎖定 + 初生嬰兒與傑出表現獎計算器 -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft space-y-5">
+          <!-- 特別紅利鎖定選項 -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-slate-900">特別紅利鎖定選項（第 15 個保單年度起）</h3>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-[#0D9488]">累計不設上限</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-[#F8F7F4] border border-slate-200/80">
+                <p class="font-bold text-slate-900">1) 自動鎖定選項</p>
+                <p class="text-slate-600 mt-1">每年自動將相等於已繳整付保費 <strong>10%</strong> 之特別紅利轉為週年紅利積存生息，無需每年手動申請。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#F8F7F4] border border-slate-200/80">
+                <p class="font-bold text-slate-900">2) 靈活鎖定選項</p>
+                <p class="text-slate-600 mt-1">每個保單週年日可自選鎖定 <strong>10% 至 70%</strong> 之特別紅利，隨時提取或保留生息。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 初生嬰兒獎賞 & 傑出表現獎計算器 -->
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">人生里程碑獎賞計算器（保單滿 10 個月生效）</h3>
+              <span class="text-xs font-extrabold text-[#FF6900] bg-orange-50 px-3 py-1 rounded-lg tabular-nums">
+                預計可領：<span id="totalAwardHkd">HKD 36,000</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:bg-[#F8F7F4] cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" checked onchange="calcAwards()" data-award="5000" class="award-chk rounded text-[#FF6900]" />
+                  <span>初生嬰兒獎賞（親生子女出生）</span>
+                </span>
+                <strong class="text-slate-800">HKD 5,000</strong>
+              </label>
+              <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:bg-[#F8F7F4] cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" checked onchange="calcAwards()" data-award="1000" class="award-chk rounded text-[#FF6900]" />
+                  <span>小學全級首 10 名 / 校際冠軍</span>
+                </span>
+                <strong class="text-slate-800">HKD 1,000</strong>
+              </label>
+              <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:bg-[#F8F7F4] cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" checked onchange="calcAwards()" data-award="30000" class="award-chk rounded text-[#FF6900]" />
+                  <span>全球首 10 位大學無條件取錄</span>
+                </span>
+                <strong class="text-[#FF6900]">HKD 30,000</strong>
+              </label>
+              <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:bg-[#F8F7F4] cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <input type="checkbox" onchange="calcAwards()" data-award="5000" class="award-chk rounded text-[#FF6900]" />
+                  <span>IELTS 8+ / IB 41+ / SAT 1400+</span>
+                </span>
+                <strong class="text-slate-800">HKD 5,000</strong>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 分頁 4：三幣種表現與合規提示 -->
+    <!-- ===================================================================== -->
+    <section id="tab-4" class="hidden space-y-6">
+      <!-- 三幣種官方預期表現對照表 -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-soft overflow-hidden">
+        <div class="p-5 sm:px-6 border-b border-slate-100">
+          <h2 class="text-base font-bold text-slate-900">智盈匯聚 (優越版) III · 三大保單貨幣預期總回報表現對照</h2>
+          <p class="text-xs text-slate-500 mt-1">
+            不論投保年齡（1-80歲）、性別或吸煙習慣，相同保單貨幣及保單年期下之回報比率一致；美元保單中長期預期潛在回報最為突出
+          </p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs tabular-nums">
+            <thead>
+              <tr class="bg-[#F8F7F4] text-slate-700 border-b border-slate-200">
+                <th class="py-3 px-4 font-bold">保單年度終結</th>
+                <th class="py-3 px-4 font-bold text-right text-[#FF6900]">美元保單 (USD) 總價值%</th>
+                <th class="py-3 px-4 font-bold text-right text-[#FF6900]">美元預期 IRR</th>
+                <th class="py-3 px-4 font-bold text-right text-[#0D9488]">港元保單 (HKD) 總價值%</th>
+                <th class="py-3 px-4 font-bold text-right text-[#0D9488]">港元預期 IRR</th>
+                <th class="py-3 px-4 font-bold text-right text-slate-700">人民幣保單 (RMB) 總價值%</th>
+                <th class="py-3 px-4 font-bold text-right text-slate-700">人民幣預期 IRR</th>
+              </tr>
+            </thead>
+            <tbody id="currencyOfficialTableBody" class="divide-y divide-slate-100">
+              <!-- 由 JS 填充 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 投資策略與合規風險說明 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">資產配置策略與紅利理念</h3>
+          <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
+            <p>• <strong>目標利潤分配比例：</strong>不少於 <strong>70%</strong> 分配予保單權益人，並透過「緩和調整機制」平抑短期市場波動，使派發更穩定。</p>
+            <p>• <strong>固定收益類型證券（50% – 100%）：</strong>主要投資於投資級別固定收益證券，提供穩定票息收入及本金保障基礎。</p>
+            <p>• <strong>股權類型投資（0% – 50%）：</strong>涵蓋上市股票、基金及私募股權等，捕捉中長線資本增值機會。</p>
+            <p>• <strong>冷靜期保障：</strong>保單交付或冷靜期通知書交付起計 <strong>21 個曆日</strong>內，客戶可書面取消保單並獲退還已繳保費（不附帶利息）。</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-soft space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900">重要風險披露與聲明</h3>
+          <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
+            <p>• <strong>非保證紅利風險：</strong>週年紅利、特別紅利及積存息率均為非保證，實際派發金額可能高於或低於建議書所示，在極端情況下可能為零。</p>
+            <p>• <strong>利率與融資槓桿風險：</strong>保費融資涉及銀行貸款利率波動，若貸款利率上升或實際紅利低於預期，淨回報將會減少甚至產生虧損。</p>
+            <p>• <strong>流動性與提早退保風險：</strong>本計劃為長期分紅壽險，於較早保單年度退保或提取，可收回金額可能大幅低於已繳保費總額。</p>
+            <p>• <strong>司法管轄區：</strong>本產品由富衛人壽保險（澳門）股份有限公司承保，受中華人民共和國澳門特別行政區法律規管。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾免責聲明 -->
+  <footer class="bg-white border-t border-slate-200/80 py-4 px-4 sm:px-6 text-center text-[11px] text-slate-400">
+    本系統數據僅供理財規劃溝通及參考之用，所有保單權益及細則均以富衛人壽保險（澳門）股份有限公司正式保單條款及銀行最終批核為準。
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 核心精算與互動邏輯腳本 -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. 智盈匯聚(優越版) III 美金保單年度預期總現金價值比率（對齊官方建議書與試算模型）
+    const USD_TOTAL_MULTIPLIERS = {
+      1: 0.8000000,
+      2: 0.8000000,
+      3: 0.9615000,
+      4: 1.0312187,
+      5: 1.1161644,
+      6: 1.1941456,
+      7: 1.2723635,
+      8: 1.3689272,
+      9: 1.4485494,
+      10: 1.5534325,
+      11: 1.6253863,
+      12: 1.6996133,
+      13: 1.7769237,
+      14: 1.8583209,
+      15: 1.9440079,
+      16: 2.0332000,
+      17: 2.1268000,
+      18: 2.2250000,
+      19: 2.3282000,
+      20: 2.4365510,
+      21: 2.5500000,
+      22: 2.6690000,
+      23: 2.7940000,
+      24: 2.9250000,
+      25: 3.0630000,
+      26: 3.2080000,
+      27: 3.3600000,
+      28: 3.5200000,
+      29: 3.6890000,
+      30: 3.8686000
+    };
+
+    // 保證現金價值比率（第1年80%，第6年保證100%回本，逐年穩健遞增）
+    const USD_GUAR_MULTIPLIERS = {
+      1: 0.8000, 2: 0.8000, 3: 0.8400, 4: 0.9000, 5: 0.9600,
+      6: 1.0000, 7: 1.0160, 8: 1.0330, 9: 1.0500, 10: 1.0670,
+      11: 1.0840, 12: 1.1010, 13: 1.1190, 14: 1.1370, 15: 1.1550,
+      16: 1.1740, 17: 1.1930, 18: 1.2120, 19: 1.2320, 20: 1.2520,
+      21: 1.2720, 22: 1.2930, 23: 1.3140, 24: 1.3350, 25: 1.3570,
+      26: 1.3790, 27: 1.4010, 28: 1.4240, 29: 1.4470, 30: 1.4700
+    };
+
+    // 三幣種官方數據對照（第4至100年）
+    const OFFICIAL_CURRENCY_DATA = [
+      { yr: 4,  usdPct: '103.12%', usdIrr: '0.77%', hkdPct: '103.12%', hkdIrr: '0.77%', rmbPct: '101.12%', rmbIrr: '0.28%' },
+      { yr: 5,  usdPct: '111.62%', usdIrr: '2.22%', hkdPct: '110.42%', hkdIrr: '2.00%', rmbPct: '109.42%', rmbIrr: '1.82%' },
+      { yr: 6,  usdPct: '119.41%', usdIrr: '3.00%', hkdPct: '117.01%', hkdIrr: '2.65%', rmbPct: '118.11%', rmbIrr: '2.81%' },
+      { yr: 8,  usdPct: '136.89%', usdIrr: '4.00%', hkdPct: '133.29%', hkdIrr: '3.66%', rmbPct: '134.79%', rmbIrr: '3.80%' },
+      { yr: 10, usdPct: '155.34%', usdIrr: '4.50%', hkdPct: '150.23%', hkdIrr: '4.15%', rmbPct: '150.94%', rmbIrr: '4.20%' },
+      { yr: 15, usdPct: '194.40%', usdIrr: '4.53%', hkdPct: '184.85%', hkdIrr: '4.18%', rmbPct: '186.10%', rmbIrr: '4.23%' },
+      { yr: 20, usdPct: '243.87%', usdIrr: '4.56%', hkdPct: '227.73%', hkdIrr: '4.20%', rmbPct: '229.87%', rmbIrr: '4.25%' },
+      { yr: 30, usdPct: '386.86%', usdIrr: '4.61%', hkdPct: '349.55%', hkdIrr: '4.26%', rmbPct: '353.66%', rmbIrr: '4.30%' },
+      { yr: 40, usdPct: '620.10%', usdIrr: '4.67%', hkdPct: '541.88%', hkdIrr: '4.32%', rmbPct: '549.20%', rmbIrr: '4.35%' },
+      { yr: 100, usdPct: '13,150.30%', usdIrr: '5.00%', hkdPct: '8,885.92%', hkdIrr: '4.59%', rmbPct: '12,023.60%', rmbIrr: '4.91%' }
+    ];
+
+    // 全局狀態
+    let currentMode = 'A'; // 'A' = 指定投入金額, 'B' = 指定儲蓄總額
+    let displayCurrency = 'HKD'; // 'HKD' 或 'USD'
+    let latestCalcResult = null;
+
+    // 數字格式化工具
+    function parseFormattedNumber(str) {
+      if (typeof str === 'number') return str;
+      const cleaned = String(str || '').replace(/[^\d.]/g, '');
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function formatNumber(num) {
+      return Math.round(num).toLocaleString('en-US');
+    }
+
+    function formatMoney(hkdAmount) {
+      const fx = parseFloat(document.getElementById('fxRateInput').value) || 7.85;
+      if (displayCurrency === 'USD') {
+        const usd = hkdAmount / fx;
+        const sign = usd < 0 ? '-' : '';
+        return `${sign}USD ${formatNumber(Math.abs(usd))}`;
+      }
+      const sign = hkdAmount < 0 ? '-' : '';
+      return `${sign}HKD ${formatNumber(Math.abs(hkdAmount))}`;
+    }
+
+    // 分頁切換
+    function switchTab(tabIdx) {
+      for (let i = 1; i <= 4; i++) {
+        const sec = document.getElementById(`tab-${i}`);
+        const btn = document.getElementById(`nav-tab-${i}`);
+        if (i === tabIdx) {
+          sec.classList.remove('hidden');
+          btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-[#1E293B] text-white shadow-sm cursor-pointer';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-[#F8F7F4] text-slate-600 hover:bg-slate-200/70 cursor-pointer';
+        }
+      }
+    }
+
+    // 切換顯示幣種（HKD / USD）
+    function setDisplayCurrency(curr) {
+      displayCurrency = curr;
+      const hkdBtn = document.getElementById('viewHKDBtn');
+      const usdBtn = document.getElementById('viewUSDBtn');
+      if (curr === 'HKD') {
+        hkdBtn.className = 'px-3 py-1.5 rounded-md bg-[#FF6900] text-white transition cursor-pointer';
+        usdBtn.className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition cursor-pointer';
+        document.getElementById('tableCurrencyUnitText').textContent = '港幣 (HKD)';
+      } else {
+        usdBtn.className = 'px-3 py-1.5 rounded-md bg-[#FF6900] text-white transition cursor-pointer';
+        hkdBtn.className = 'px-3 py-1.5 rounded-md text-slate-300 hover:text-white transition cursor-pointer';
+        document.getElementById('tableCurrencyUnitText').textContent = '出單折算美元 (USD)';
+      }
+      recalculateAll();
+      updateSplitSimulation();
+    }
+
+    // 切換規劃方式 A / B
+    function setPlanningMode(mode) {
+      currentMode = mode;
+      const btnA = document.getElementById('modeABtn');
+      const btnB = document.getElementById('modeBBtn');
+      const label = document.getElementById('mainAmountLabel');
+      const hint = document.getElementById('mainAmountHint');
+      const input = document.getElementById('mainAmountInput');
+
+      if (mode === 'A') {
+        btnA.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-[#FF6900] shadow-sm border border-orange-200/70 cursor-pointer';
+        btnB.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+        label.textContent = '客戶預算投入金額（港幣 HKD）';
+        hint.textContent = '自動反推保單儲蓄總額及扣優惠後實際投入';
+        input.value = '1,000,000';
+      } else {
+        btnB.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-[#FF6900] shadow-sm border border-orange-200/70 cursor-pointer';
+        btnA.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer';
+        label.textContent = '目標保單儲蓄總額（港幣 HKD）';
+        hint.textContent = '自動計算所需首期與銀行融資額';
+        input.value = '10,000,000';
+      }
+
+      renderQuickAmountButtons();
+      recalculateAll();
+    }
+
+    // 渲染快捷金額按鈕
+    function renderQuickAmountButtons() {
+      const container = document.getElementById('quickAmountGroup');
+      const presets = currentMode === 'A'
+        ? [
+            { label: 'HKD 30萬', val: 300000 },
+            { label: 'HKD 60萬', val: 600000 },
+            { label: 'HKD 100萬', val: 1000000 },
+            { label: 'HKD 160萬', val: 1600000 },
+            { label: 'HKD 300萬', val: 3000000 }
+          ]
+        : [
+            { label: 'HKD 150萬', val: 1500000 },
+            { label: 'HKD 300萬', val: 3000000 },
+            { label: 'HKD 500萬', val: 5000000 },
+            { label: 'HKD 1,000萬', val: 10000000 },
+            { label: 'HKD 2,000萬', val: 20000000 }
+          ];
+
+      container.innerHTML = presets.map(p => `
+        <button type="button" onclick="selectQuickAmount(${p.val})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-orange-50 text-slate-600 hover:text-[#FF6900] border border-slate-200 hover:border-orange-300 text-[11px] font-semibold transition cursor-pointer">
+          ${p.label}
+        </button>
+      `).join('');
+    }
+
+    // 處理主金額輸入格式化
+    function handleAmountInput(el) {
+      const raw = el.value.replace(/[^\d]/g, '');
+      el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : '';
+      recalculateAll();
+    }
+
+    // 點選快捷金額按鈕
+    function selectQuickAmount(val) {
+      const input = document.getElementById('mainAmountInput');
+      if (input) {
+        input.value = Math.round(val).toLocaleString('en-US');
+        recalculateAll();
+      }
+    }
+
+    // 切換首期保費優惠折扣方案
+    function handleRebateSchemeChange() {
+      const scheme = document.getElementById('rebateSchemeSelect').value;
+      const customBox = document.getElementById('customRebateBox');
+      if (customBox) {
+        if (scheme === 'custom') {
+          customBox.classList.remove('hidden');
+        } else {
+          customBox.classList.add('hidden');
+        }
+      }
+      recalculateAll();
+    }
+
+    // 切換銀行融資成數選項
+    function handleLtvChange() {
+      const ltvSel = document.getElementById('ltvPresetSelect').value;
+      const customWrap = document.getElementById('customLtvWrap');
+      if (customWrap) {
+        if (ltvSel === 'custom') {
+          customWrap.classList.remove('hidden');
+        } else {
+          customWrap.classList.add('hidden');
+        }
+      }
+      recalculateAll();
+    }
+
+    // 根據保單儲蓄總額（名義金額 HKD）自動匹配首期保費優惠比率
+    function getRebateRateByPolicyTotal(policyTotalHkd) {
+      const scheme = document.getElementById('rebateSchemeSelect').value;
+      if (scheme === 'none') return 0;
+      if (scheme === 'custom') {
+        return (parseFloat(document.getElementById('customRebateInput').value) || 0) / 100;
+      }
+      if (scheme === 'enhanced') {
+        if (policyTotalHkd <= 1599999) return 0.04;
+        if (policyTotalHkd <= 4000000) return 0.08;
+        return 0.10;
+      }
+      if (policyTotalHkd <= 1599999) return 0.04;
+      if (policyTotalHkd <= 4000000) return 0.06;
+      return 0.08;
+    }
+
+    // 方式 A 反推公式（完全對齊 Excel 試算表邏輯）：
+    // 1. 先以基準折讓率 6%（若無優惠則 0%，自訂則依自訂比率）反推出「保單儲蓄總額」：C4 / (1 - LTV - 6%)
+    // 2. 隨後再依算出的「保單儲蓄總額」自動匹配最高優惠檔位（4% / 6% / 8%），扣減出「客戶實際個人投入」
+    function solvePolicyTotalFromOutlay(targetOutlayHkd, ltvRatio) {
+      const scheme = document.getElementById('rebateSchemeSelect').value;
+      let baseRefRate = 0.06;
+      if (scheme === 'none') {
+        baseRefRate = 0;
+      } else if (scheme === 'custom') {
+        baseRefRate = (parseFloat(document.getElementById('customRebateInput').value) || 0) / 100;
+      }
+      const denom = Math.max(0.05, 1 - ltvRatio - baseRefRate);
+      return targetOutlayHkd / denom;
+    }
+
+    // 根據貸款金額（HKD）匹配 BCM 階梯減息
+    function getBcmRateInfo(loanHkd, primeRate, stressRate) {
+      let discount = 2.00;
+      let tierText = 'P - 2.00%';
+      if (loanHkd <= 2000000) {
+        discount = 1.75;
+        tierText = 'P - 1.75%';
+      } else if (loanHkd > 10000000) {
+        discount = 2.25;
+        tierText = 'P - 2.25%';
+      }
+      const baseRate = Math.max(0.5, primeRate - discount);
+      const effectiveRate = baseRate + stressRate;
+      return { discount, tierText, baseRate, effectiveRate };
+    }
+
+    // 核心精算引擎
+    function recalculateAll() {
+      const inputAmt = parseFormattedNumber(document.getElementById('mainAmountInput').value);
+      const age = Math.min(80, Math.max(1, parseInt(document.getElementById('insuredAgeInput').value) || 40));
+      const fxRate = parseFloat(document.getElementById('fxRateInput').value) || 7.85;
+
+      // 融資成數
+      const ltvSel = document.getElementById('ltvPresetSelect').value;
+      const ltvPct = ltvSel === 'custom'
+        ? (parseFloat(document.getElementById('customLtvInput').value) || 69.84)
+        : parseFloat(ltvSel);
+      const ltvRatio = ltvPct / 100;
+
+      const primeRate = parseFloat(document.getElementById('primeRateInput').value) || 5.00;
+      const stressRate = parseFloat(document.getElementById('stressRateSelect').value) || 0;
+      const depositRate = (parseFloat(document.getElementById('depositRateInput').value) || 2.00) / 100;
+      const fulfilmentRatio = (parseInt(document.getElementById('fulfilmentSlider').value) || 100) / 100;
+      const roundTenK = document.getElementById('roundTenKCheckbox').checked;
+      const includeFee = document.getElementById('includeFeeCheckbox').checked;
+      const targetYear = parseInt(document.getElementById('targetYearSlider').value) || 10;
+
+      // 計算儲蓄總額、銀行借貸、客戶首期及個人實際投入（統一按保單儲蓄總額判定優惠檔位）
+      let totalPolicyHkd = 0;
+      if (currentMode === 'A') {
+        // 方式 A：指定投入金額 -> 反推出保單儲蓄總額，並依該儲蓄總額自動套用對應優惠檔位
+        const targetBudget = Math.max(100000, inputAmt);
+        totalPolicyHkd = Math.max(100000, solvePolicyTotalFromOutlay(targetBudget, ltvRatio));
+      } else {
+        // 方式 B：指定儲蓄總額 -> 直接依保單儲蓄總額自動套用對應優惠檔位
+        totalPolicyHkd = Math.max(100000, inputAmt);
+      }
+
+      const rebateRate = getRebateRateByPolicyTotal(totalPolicyHkd);
+      const rebateHkd = totalPolicyHkd * rebateRate;
+
+      // BCM 貸款額（支援計至萬元位或精確金額）
+      const rawLoanHkd = totalPolicyHkd * ltvRatio;
+      const bankLoanHkd = roundTenK
+        ? Math.round(rawLoanHkd / 10000) * 10000
+        : rawLoanHkd;
+      const loanFeeHkd = includeFee ? bankLoanHkd * 0.01 : 0;
+
+      // 客戶首期金額（未扣優惠）= 儲蓄總額 - 銀行借貸金額
+      const grossDownpaymentHkd = Math.max(0, totalPolicyHkd - bankLoanHkd);
+      // 客戶實際個人投入金額（扣優惠後）= 客戶首期金額 - 首期優惠 + (手續費如勾選)
+      const netOutlayHkd = Math.max(10000, grossDownpaymentHkd - rebateHkd + loanFeeHkd);
+
+      // 匹配 BCM 貸款利率
+      const rateInfo = getBcmRateInfo(bankLoanHkd, primeRate, stressRate);
+      const annualInterestHkd = bankLoanHkd * (rateInfo.effectiveRate / 100);
+      const monthlyInterestHkd = annualInterestHkd / 12;
+
+      // 更新頂部及控制面板標籤
+      document.getElementById('appliedRebateRateBadge').textContent = `${(rebateRate * 100).toFixed(1)}%`;
+      document.getElementById('effectiveRateBadge').textContent = `實際 ${rateInfo.effectiveRate.toFixed(2)}%`;
+      document.getElementById('fulfilmentLabel').textContent = fulfilmentRatio === 1
+        ? '100%（建議書基準）'
+        : `${Math.round(fulfilmentRatio * 100)}%（敏感度模擬）`;
+      document.getElementById('refUsdTotalText').textContent = `USD ${formatNumber(totalPolicyHkd / fxRate)}`;
+
+      // 最低 160 萬貸款提示
+      const warnBox = document.getElementById('minLoanWarning');
+      if (bankLoanHkd < 1600000) {
+        warnBox.classList.remove('hidden');
+        document.getElementById('warnLoanAmtText').textContent = `HKD ${formatNumber(bankLoanHkd)}`;
+      } else {
+        warnBox.classList.add('hidden');
+      }
+
+      // 逐年精算（1 至 30 年）
+      const rows = [];
+      for (let yr = 1; yr <= 30; yr++) {
+        const baseMult = USD_TOTAL_MULTIPLIERS[yr] || 1.5534325;
+        const guarMult = USD_GUAR_MULTIPLIERS[yr] || 1.0000;
+        const nonGuarMult = Math.max(0, baseMult - guarMult);
+        const adjustedMult = guarMult + nonGuarMult * fulfilmentRatio;
+
+        const grossSvHkd = totalPolicyHkd * adjustedMult;
+        const netSvAfterLoanHkd = grossSvHkd - bankLoanHkd;
+        const cumInterestHkd = annualInterestHkd * yr;
+        const netProfitHkd = netSvAfterLoanHkd - netOutlayHkd - cumInterestHkd;
+        const totalRoiPct = (netProfitHkd / netOutlayHkd) * 100;
+        const avgAnnualRoiPct = totalRoiPct / yr;
+
+        // 不做融資：將相同個人投入金額直接投入該計劃
+        const noLoanSvHkd = netOutlayHkd * adjustedMult;
+        // 銀行定期存款：相同個人投入金額複息滾存
+        const bankDepositHkd = netOutlayHkd * Math.pow(1 + depositRate, yr);
+
+        rows.push({
+          yr,
+          age: age + yr,
+          grossSvHkd,
+          netOutlayHkd,
+          netSvAfterLoanHkd,
+          cumInterestHkd,
+          netProfitHkd,
+          totalRoiPct,
+          avgAnnualRoiPct,
+          noLoanSvHkd,
+          bankDepositHkd
+        });
+      }
+
+      latestCalcResult = {
+        totalPolicyHkd,
+        rebateHkd,
+        bankLoanHkd,
+        grossDownpaymentHkd,
+        netOutlayHkd,
+        annualInterestHkd,
+        monthlyInterestHkd,
+        rateInfo,
+        rows
+      };
+
+      // 目標年期指標更新
+      const targetRow = rows.find(r => r.yr === targetYear) || rows[9];
+      const leverageMultiple = (totalPolicyHkd / netOutlayHkd).toFixed(2);
+      const outlayRatioPct = ((netOutlayHkd / totalPolicyHkd) * 100).toFixed(1);
+      const rebateRatioPct = ((rebateHkd / totalPolicyHkd) * 100).toFixed(1);
+      const loanRatioPct = Math.max(0, 100 - parseFloat(outlayRatioPct) - parseFloat(rebateRatioPct)).toFixed(1);
+
+      document.getElementById('kpiTotalPolicy').textContent = formatMoney(totalPolicyHkd);
+      document.getElementById('kpiRebateAmt').textContent = formatMoney(rebateHkd);
+      document.getElementById('kpiNetOutlay').textContent = formatMoney(netOutlayHkd);
+      document.getElementById('kpiLeverageBadge').textContent = `${leverageMultiple}x 資金放大`;
+      document.getElementById('kpiGrossDownpayment').textContent = formatMoney(grossDownpaymentHkd);
+      document.getElementById('kpiBankLoan').textContent = formatMoney(bankLoanHkd);
+      document.getElementById('kpiLoanTierBadge').textContent = rateInfo.tierText;
+      document.getElementById('kpiMonthlyInterest').textContent = formatMoney(monthlyInterestHkd);
+      document.getElementById('kpiEffectiveRateText').textContent = `${rateInfo.effectiveRate.toFixed(2)}%`;
+
+      document.getElementById('kpiTargetYearNum').textContent = targetYear;
+      const roiSign = targetRow.totalRoiPct >= 0 ? '+' : '';
+      document.getElementById('kpiTotalRoiBadge').textContent = `總回報 ${roiSign}${targetRow.totalRoiPct.toFixed(1)}%`;
+      document.getElementById('kpiNetProfit').textContent = formatMoney(targetRow.netProfitHkd);
+      document.getElementById('kpiAnnualRoi').textContent = `${roiSign}${targetRow.avgAnnualRoiPct.toFixed(2)}%`;
+
+      // 更新槓桿橫條與滑桿文字
+      document.getElementById('targetYearText').textContent = targetYear;
+      document.getElementById('targetAgeText').textContent = age + targetYear;
+      document.getElementById('barSelf').style.width = `${outlayRatioPct}%`;
+      document.getElementById('barRebate').style.width = `${rebateRatioPct}%`;
+      document.getElementById('barLoan').style.width = `${loanRatioPct}%`;
+      document.getElementById('barSelfPct').textContent = `${outlayRatioPct}%`;
+      document.getElementById('barRebatePct').textContent = `${rebateRatioPct}%`;
+      document.getElementById('barLoanPct').textContent = `${loanRatioPct}%`;
+      document.getElementById('summaryYrSpan').textContent = targetYear;
+      document.getElementById('summaryGrossSv').textContent = formatMoney(targetRow.grossSvHkd);
+
+      // 連動分頁2審批自測與分頁3保單分拆
+      evaluateEligibility();
+      updateSplitSimulation();
+
+      // 繪製 SVG 曲線圖與精算表
+      renderGrowthChart(rows.slice(0, 20), targetYear);
+      renderProjectionTable(rows, targetYear);
+    }
+
+    // 繪製三大方案淨資產增長曲線（SVG）
+    function renderGrowthChart(rows20, targetYear) {
+      const svg = document.getElementById('growthChartSvg');
+      const fx = parseFloat(document.getElementById('fxRateInput').value) || 7.85;
+      const scaleDiv = displayCurrency === 'USD' ? fx : 1;
+
+      // 扣除利息後的實際淨資產曲線：個人投入 + 淨純利
+      const seriesFin = rows20.map(r => (r.netOutlayHkd + r.netProfitHkd) / scaleDiv);
+      const seriesNoLoan = rows20.map(r => r.noLoanSvHkd / scaleDiv);
+      const seriesDeposit = rows20.map(r => r.bankDepositHkd / scaleDiv);
+
+      const allVals = [...seriesFin, ...seriesNoLoan, ...seriesDeposit, 0];
+      const maxVal = Math.max(...allVals) * 1.08;
+      const minVal = Math.min(...allVals, 0);
+      const range = Math.max(1, maxVal - minVal);
+
+      const padL = 74, padR = 24, padT = 22, padB = 34;
+      const W = 820, H = 290;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const getX = idx => padL + (idx / (rows20.length - 1)) * plotW;
+      const getY = val => padT + plotH - ((val - minVal) / range) * plotH;
+
+      let gridHtml = '';
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const val = minVal + (range / steps) * i;
+        const y = getY(val);
+        const label = Math.abs(val) >= 1000000
+          ? `${(val / 1000000).toFixed(1)}M`
+          : `${Math.round(val / 1000)}K`;
+        gridHtml += `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1" />
+          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#64748B" font-size="10" font-weight="600">${label}</text>
+        `;
+      }
+
+      // X 軸年份標籤
+      let xLabelsHtml = '';
+      rows20.forEach((r, idx) => {
+        if (r.yr === 1 || r.yr % 2 === 0) {
+          const x = getX(idx);
+          xLabelsHtml += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#64748B" font-size="10" font-weight="600">第${r.yr}年</text>`;
+        }
+      });
+
+      const makePath = arr => arr.map((v, i) => `${i === 0 ? 'M' : 'L'}${getX(i).toFixed(1)},${getY(v).toFixed(1)}`).join(' ');
+
+      const pathDeposit = makePath(seriesDeposit);
+      const pathNoLoan = makePath(seriesNoLoan);
+      const pathFin = makePath(seriesFin);
+
+      // 融資曲線下方漸層填充
+      const areaFin = `${pathFin} L${getX(rows20.length - 1).toFixed(1)},${getY(minVal).toFixed(1)} L${getX(0).toFixed(1)},${getY(minVal).toFixed(1)} Z`;
+
+      // 目標年份標記線（若在 1-20 年內）
+      let targetMarkerHtml = '';
+      if (targetYear >= 1 && targetYear <= 20) {
+        const idx = targetYear - 1;
+        const tx = getX(idx);
+        const ty = getY(seriesFin[idx]);
+        targetMarkerHtml = `
+          <line x1="${tx.toFixed(1)}" y1="${padT}" x2="${tx.toFixed(1)}" y2="${H - padB}" stroke="#FF6900" stroke-width="1.5" stroke-dasharray="4,3" />
+          <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="5" fill="#FF6900" stroke="#FFFFFF" stroke-width="2" />
+        `;
+      }
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="finAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FF6900" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#FF6900" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
+        ${gridHtml}
+        ${xLabelsHtml}
+        <path d="${areaFin}" fill="url(#finAreaGrad)" />
+        <path d="${pathDeposit}" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4" />
+        <path d="${pathNoLoan}" fill="none" stroke="#0D9488" stroke-width="2.5" />
+        <path d="${pathFin}" fill="none" stroke="#FF6900" stroke-width="3.2" stroke-linecap="round" />
+        ${targetMarkerHtml}
+      `;
+    }
+
+    // 渲染年度回報精算明細表
+    function renderProjectionTable(rows, targetYear) {
+      const tbody = document.getElementById('projectionTableBody');
+      const displayYears = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 25, 30];
+      if (!displayYears.includes(targetYear)) {
+        displayYears.push(targetYear);
+        displayYears.sort((a, b) => a - b);
+      }
+
+      tbody.innerHTML = displayYears.map(yr => {
+        const r = rows[yr - 1];
+        if (!r) return '';
+        const isTarget = yr === targetYear;
+        const rowBg = isTarget
+          ? 'bg-orange-50/90 font-semibold'
+          : (yr === 10 || yr === 15 || yr === 20 ? 'bg-slate-50/70' : 'hover:bg-slate-50/60');
+        const profitColor = r.netProfitHkd >= 0 ? 'text-emerald-600 font-bold' : 'text-rose-500 font-semibold';
+        const roiSign = r.totalRoiPct >= 0 ? '+' : '';
+
+        return `
+          <tr class="${rowBg} transition">
+            <td class="py-2.5 px-3.5 font-bold text-slate-800 whitespace-nowrap">
+              第 ${r.yr} 年 ${isTarget ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-[#FF6900] text-white">目標</span>' : ''}
+            </td>
+            <td class="py-2.5 px-3 text-slate-600">${r.age} 歲</td>
+            <td class="py-2.5 px-3.5 text-right font-semibold text-slate-800">${formatMoney(r.grossSvHkd)}</td>
+            <td class="py-2.5 px-3.5 text-right font-medium text-slate-600">${formatMoney(r.netOutlayHkd)}</td>
+            <td class="py-2.5 px-3.5 text-right font-semibold text-slate-800">${formatMoney(r.netSvAfterLoanHkd)}</td>
+            <td class="py-2.5 px-3.5 text-right ${profitColor}">${formatMoney(r.netProfitHkd)}</td>
+            <td class="py-2.5 px-3 text-right ${profitColor}">${roiSign}${r.totalRoiPct.toFixed(1)}%</td>
+            <td class="py-2.5 px-3 text-right text-slate-700">${roiSign}${r.avgAnnualRoiPct.toFixed(2)}%</td>
+            <td class="py-2.5 px-3.5 text-right font-medium text-[#0D9488]">${formatMoney(r.noLoanSvHkd)}</td>
+            <td class="py-2.5 px-3.5 text-right text-slate-500">${formatMoney(r.bankDepositHkd)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // 2. BCM 銀行審批資格即時評估
+    function formatAndEvalElig(el) {
+      const raw = el.value.replace(/[^\d]/g, '');
+      el.value = raw ? parseInt(raw, 10).toLocaleString('en-US') : '';
+      evaluateEligibility();
+    }
+
+    function evaluateEligibility() {
+      if (!latestCalcResult) return;
+      const loanHkd = latestCalcResult.bankLoanHkd;
+      const monthlyIntHkd = latestCalcResult.monthlyInterestHkd;
+      const stressMonthlyIntHkd = (loanHkd * ((latestCalcResult.rateInfo.baseRate + 2.0) / 100)) / 12;
+
+      document.getElementById('eligLoanDisplay').textContent = `HKD ${formatNumber(loanHkd)}`;
+      document.getElementById('eligMonthlyIntDisplay').textContent = `HKD ${formatNumber(monthlyIntHkd)}`;
+
+      // 選項 A：DSR
+      const income = Math.max(1, parseFormattedNumber(document.getElementById('monthlyIncomeInput').value));
+      const otherDebtMonthly = parseFormattedNumber(document.getElementById('otherDebtMonthlyInput').value);
+
+      const dsrCurrent = ((monthlyIntHkd + otherDebtMonthly) / income) * 100;
+      const dsrStress = ((stressMonthlyIntHkd + otherDebtMonthly) / income) * 100;
+      const passDsr = dsrCurrent < 50 && dsrStress < 60;
+
+      const dsrCurrEl = document.getElementById('dsrCurrentText');
+      const dsrStressEl = document.getElementById('dsrStressText');
+      const dsrBadge = document.getElementById('dsrStatusBadge');
+
+      dsrCurrEl.textContent = `${dsrCurrent.toFixed(1)}%`;
+      dsrCurrEl.className = `text-lg font-extrabold mt-0.5 tabular-nums ${dsrCurrent < 50 ? 'text-emerald-600' : 'text-rose-600'}`;
+      dsrStressEl.textContent = `${dsrStress.toFixed(1)}%`;
+      dsrStressEl.className = `text-lg font-extrabold mt-0.5 tabular-nums ${dsrStress < 60 ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      if (passDsr) {
+        dsrBadge.textContent = '符合審批條件';
+        dsrBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      } else {
+        dsrBadge.textContent = '超出比率上限（建議改用選項 B）';
+        dsrBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+      }
+
+      // 選項 B：資產淨值
+      const assets = parseFormattedNumber(document.getElementById('liquidAssetsInput').value);
+      const otherLiab = parseFormattedNumber(document.getElementById('otherTotalLiabInput').value);
+      const netWorth = Math.max(0, assets - otherLiab);
+      const totalLiab = Math.max(1, loanHkd + otherLiab);
+      const nwRatio = (netWorth / totalLiab) * 100;
+      const passNw = nwRatio >= 100;
+
+      document.getElementById('netWorthValText').textContent = `HKD ${formatNumber(netWorth)}`;
+      document.getElementById('totalLiabValText').textContent = `HKD ${formatNumber(totalLiab)}`;
+      const nwRatioEl = document.getElementById('nwRatioText');
+      const nwBadge = document.getElementById('nwStatusBadge');
+
+      nwRatioEl.textContent = `${nwRatio.toFixed(1)}%`;
+      nwRatioEl.className = `text-xl font-extrabold tabular-nums ${passNw ? 'text-emerald-600' : 'text-rose-600'}`;
+
+      if (passNw) {
+        nwBadge.textContent = '符合審批條件';
+        nwBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      } else {
+        nwBadge.textContent = '淨值比率不足 100%';
+        nwBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+      }
+    }
+
+    // 3. 保單分拆傳承模擬
+    function updateSplitSimulation() {
+      if (!latestCalcResult) return;
+      const splitNewPct = parseInt(document.getElementById('splitSlider').value) || 50;
+      const splitKeepPct = 100 - splitNewPct;
+      document.getElementById('splitKeepPct').textContent = `${splitKeepPct}%`;
+      document.getElementById('splitNewPct').textContent = `${splitNewPct}%`;
+
+      const total = latestCalcResult.totalPolicyHkd;
+      const yr10Gross = (latestCalcResult.rows[9] && latestCalcResult.rows[9].grossSvHkd) || total * 1.5534325;
+
+      document.getElementById('splitAmtA').textContent = formatMoney(total * (splitKeepPct / 100));
+      document.getElementById('splitYr10A').textContent = formatMoney(yr10Gross * (splitKeepPct / 100));
+      document.getElementById('splitAmtB').textContent = formatMoney(total * (splitNewPct / 100));
+      document.getElementById('splitYr10B').textContent = formatMoney(yr10Gross * (splitNewPct / 100));
+    }
+
+    // 人生里程碑獎賞計算
+    function calcAwards() {
+      const checks = document.querySelectorAll('.award-chk');
+      let sum = 0;
+      checks.forEach(chk => {
+        if (chk.checked) {
+          sum += parseInt(chk.getAttribute('data-award') || '0', 10);
+        }
+      });
+      document.getElementById('totalAwardHkd').textContent = `HKD ${formatNumber(sum)}`;
+    }
+
+    // 4. 渲染三幣種官方數據對照表
+    function renderOfficialCurrencyTable() {
+      const tbody = document.getElementById('currencyOfficialTableBody');
+      tbody.innerHTML = OFFICIAL_CURRENCY_DATA.map(d => `
+        <tr class="${d.yr === 10 ? 'bg-orange-50/70 font-semibold' : 'hover:bg-slate-50/70'}">
+          <td class="py-3 px-4 font-bold text-slate-800">第 ${d.yr} 年</td>
+          <td class="py-3 px-4 text-right font-bold text-[#FF6900]">${d.usdPct}</td>
+          <td class="py-3 px-4 text-right font-semibold text-[#FF6900]">${d.usdIrr}</td>
+          <td class="py-3 px-4 text-right font-semibold text-[#0D9488]">${d.hkdPct}</td>
+          <td class="py-3 px-4 text-right text-[#0D9488]">${d.hkdIrr}</td>
+          <td class="py-3 px-4 text-right text-slate-700">${d.rmbPct}</td>
+          <td class="py-3 px-4 text-right text-slate-600">${d.rmbIrr}</td>
+        </tr>
+      `).join('');
+    }
+
+    // 5. 客戶提案抬頭與顧問聯絡資訊同步及列印
+    function syncClientName(val) {
+      const topInput = document.getElementById('clientNameInput');
+      const cardInput = document.getElementById('proposalClientNameInput');
+      if (topInput && topInput.value !== val) topInput.value = val;
+      if (cardInput && cardInput.value !== val) cardInput.value = val;
+    }
+
+    function saveAdvisorProfile() {
+      const profile = {
+        advisorName: document.getElementById('advisorNameInput').value,
+        advisorTitle: document.getElementById('advisorTitleSelect').value,
+        advisorRegion: document.getElementById('advisorRegionInput').value,
+        advisorContact: document.getElementById('advisorContactInput').value
+      };
+      try {
+        localStorage.setItem('fwd_bcm_advisor_profile', JSON.stringify(profile));
+      } catch (e) {
+        // 忽略受限環境儲存異常
+      }
+    }
+
+    function loadAdvisorProfile() {
+      try {
+        const raw = localStorage.getItem('fwd_bcm_advisor_profile');
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (p.advisorName) document.getElementById('advisorNameInput').value = p.advisorName;
+        if (p.advisorTitle) document.getElementById('advisorTitleSelect').value = p.advisorTitle;
+        if (p.advisorRegion) document.getElementById('advisorRegionInput').value = p.advisorRegion;
+        if (p.advisorContact) document.getElementById('advisorContactInput').value = p.advisorContact;
+      } catch (e) {
+        // 忽略讀取異常
+      }
+    }
+
+    function prepareAndPrint() {
+      const clientName = (document.getElementById('proposalClientNameInput').value || document.getElementById('clientNameInput').value || '').trim() || '尊貴客戶';
+      const age = document.getElementById('insuredAgeInput').value || '40';
+      const advisorName = (document.getElementById('advisorNameInput').value || '').trim() || '富衛策劃顧問';
+      const advisorTitle = document.getElementById('advisorTitleSelect').value || '資深分區總監';
+      const advisorRegion = (document.getElementById('advisorRegionInput').value || '').trim();
+      const advisorContact = (document.getElementById('advisorContactInput').value || '').trim() || '+853 8988 6060';
+
+      document.getElementById('printClientName').textContent = clientName;
+      document.getElementById('printInsuredAge').textContent = age;
+      document.getElementById('printAdvisorName').textContent = advisorName;
+      document.getElementById('printAdvisorTitle').textContent = advisorTitle;
+
+      const regionWrap = document.getElementById('printAdvisorRegionWrap');
+      if (advisorRegion) {
+        regionWrap.style.display = 'block';
+        document.getElementById('printAdvisorRegion').textContent = advisorRegion;
+      } else {
+        regionWrap.style.display = 'none';
+      }
+
+      document.getElementById('printAdvisorContact').textContent = advisorContact;
+      const now = new Date();
+      document.getElementById('printDate').textContent = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+
+      window.print();
+    }
+
+    // 頁面初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAdvisorProfile();
+      renderQuickAmountButtons();
+      renderOfficialCurrencyTable();
+      recalculateAll();
+    });
+  </script>
+</body>
+</html>
