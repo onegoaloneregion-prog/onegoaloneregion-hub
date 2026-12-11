@@ -4143,9 +4143,12 @@ var isVcan = (p.indexOf('vcansurance') !== -1 || p.indexOf('vcan') !== -1 || pNa
         } else if (isFamily && typeof calcVFamilyFullPremium === 'function') {
             aAnn = calcVFamilyFullPremium(a, gender);
             if (curr === 'USD') aAnn = aAnn / 7.8;
-        } else if (isCare) {
-            aAnn = getVCarePremium(a, gender);
-            if (curr === 'USD') aAnn = aAnn / 7.8;
+       } else if ((document.getElementById('calcProduct') && document.getElementById('calcProduct').value === 'vcare_supreme') || pName.indexOf('優越版') !== -1) {
+    if (typeof calcVCareSupremeFullPremium === 'function') aAnn = calcVCareSupremeFullPremium(a, gender);
+    if (curr === 'USD') aAnn = aAnn / 7.8;
+  } else if (isCare) {
+    aAnn = getVCarePremium(a, gender);
+    if (curr === 'USD') aAnn = aAnn / 7.8;
         } else {
             aAnn = annual * (1 + (a - age) * 0.038);
         }
