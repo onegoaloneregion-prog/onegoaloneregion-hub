@@ -33,35 +33,85 @@
       font-weight: 700;
     }
     
-    /* 列印與匯出 PDF 專屬排版優化：防止超出邊界與文字直行折行 */
+    /* 列印與匯出 PDF 專屬排版優化：同時相容 iPad Safari 與電腦 Chrome */
     @page {
       size: A4 portrait;
-      margin: 8mm 8mm 10mm 8mm;
+      margin: 8mm;
     }
     @media print {
       .no-print { display: none !important; }
       .print-only { display: block !important; }
-      body { 
-        background-color: white !important; 
-        font-size: 10px !important; 
+      
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background-color: white !important;
+        font-size: 10px !important;
         color: #0f172a !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
+
+      /* 解除容器寬度限制與內邊距，防止 iPad 縮小或裁切 */
+      main {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* 關鍵修復：強制 iPad 列印時解除 3 欄並排，改為全寬上下排列 */
+      #content-calculator > .grid {
+        display: block !important;
+      }
+      #content-calculator > .grid > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-bottom: 12px !important;
+      }
+
+      /* 強制四個統計卡片在 A4 紙上維持整齊 4 欄而不擠壓 */
+      .grid-cols-2.sm\:grid-cols-4,
+      .grid-cols-2.md\:grid-cols-4 {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+
+      /* 隱藏列印時不必要的輸入按鈕與提示，讓 PDF 更似正式建議書 */
+      #fastPremiumButtons,
+      #content-calculator button[onclick="calculateAll()"] {
+        display: none !important;
+      }
+
+      /* 關鍵修復：解除 iPad Safari 對橫向滾動容器的裁切 */
+      .overflow-x-auto, .overflow-hidden {
+        overflow: visible !important;
+      }
+
+      /* 防止卡片內部被分頁切開 */
+      .bg-white, .rounded-xl {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
       .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl { box-shadow: none !important; }
       .border { border-color: #e2e8f0 !important; }
       .tab-content { display: block !important; }
       #content-milestones, #content-legacy, #content-comparison { display: none !important; }
-      #content-projection { display: block !important; margin-top: 1rem; page-break-before: auto; }
-      
-      /* 表格緊湊防溢出設定 */
+      #content-projection { display: block !important; margin-top: 12px !important; }
+
+      /* 表格緊湊防溢出設定：確保 9 欄全部完整顯示於 A4 紙 */
       table {
         width: 100% !important;
         table-layout: auto !important;
-        font-size: 9.5px !important;
+        font-size: 9px !important;
+        border-collapse: collapse !important;
       }
       th, td {
-        padding: 4px 4px !important;
+        padding: 4px 3px !important;
         white-space: nowrap !important;
       }
     }
@@ -176,7 +226,7 @@
 
         <div>
           <label class="block text-xs font-medium text-slate-500 mb-1">理財顧問姓名</label>
-          <input type="text" id="cfgAdvisorName" value="富衛策劃顧問" oninput="syncConsultantInfo()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm text-slate-800 focus:ring-1 focus:ring-orange-500 focus:outline-none font-medium">
+          <input type="text" id="cfgAdvisorName" value="資深策劃顧問" oninput="syncConsultantInfo()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs sm:text-sm text-slate-800 focus:ring-1 focus:ring-orange-500 focus:outline-none font-medium">
         </div>
 
         <div>
@@ -308,7 +358,7 @@
             </div>
           </div>
 
-          <!-- 預繳優惠 (PDA) 選項（升級為 5.5%） -->
+          <!-- 預繳優惠 (PDA) 選項（5.5%） -->
           <div id="pdaSection" class="p-3.5 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl border border-orange-200 space-y-2">
             <div class="flex items-center justify-between">
               <label for="enablePDA" class="text-xs font-bold text-orange-950 flex items-center cursor-pointer">
@@ -526,7 +576,7 @@
         </div>
       </div>
 
-      <!-- 現金價值詳細年期表 (標題簡化、強制 whitespace-nowrap 避免斷行) -->
+      <!-- 現金價值詳細年期表 -->
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
           <div class="flex items-center space-x-2">
