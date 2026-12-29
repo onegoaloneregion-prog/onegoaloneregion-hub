@@ -3993,6 +3993,296 @@ var isVcan = (p.indexOf('vcansurance') !== -1 || p.indexOf('vcan') !== -1 || pNa
             minSumEl.innerText = (curr === 'USD') ? '最低 $15,000' : '最低 $120,000';
         }
     }
+   /**
+     * 取得目前所選計劃及繳費年期對應的「下次生日年齡 (ANB)」合法範圍
+     * （不設 0 歲；出生滿 15 日之新生兒以下次生日 1 歲計算）
+     */
+    function getCalcPlanAgeRule(ctx) {
+        var termNum = parseInt(String(ctx.payTerm || '').replace(/[^0-9]/g, ''), 10) || 20;
+        var labelName = ctx.pName || '此計劃';
+
+        // 1. 危疾應援保 / 升級版（含童步守護孕婦投保限制）
+        if (ctx.isCrisis) {
+            if (ctx.isKidSelected) {
+                return {
+                    min: 19,
+                    max: 46,
+                    name: labelName + ' - 童步守護',
+                    note: '孕婦',
+                    customMsg: '「' + labelName + ' - 童步守護」須以妊娠期達 22 週或以上之孕婦投保，下次生日年齡須為 19 至 46 歲'
+                };
+            }
+            var crisisMax = 70;
+            if (termNum === 30 || termNum === 25) crisisMax = 50;
+            else if (termNum === 20) crisisMax = 55;
+            else if (termNum === 15) crisisMax = 60;
+            return {
+                min: 1,
+                max: crisisMax,
+                name: labelName + '（' + termNum + '年繳）',
+                note: '',
+                isCrisisTerm: true
+            };
+        }
+
+        // 2. 自主保定期保障系列 (MyTerm)
+        if (ctx.isMyTerm) {
+            return {
+                min: 19,
+                max: 61,
+                name: labelName,
+                note: ''
+            };
+        }
+
+        // 3. 衛你所愛壽險計劃 (Life Promise)
+        if (ctx.isLifePromise) {
+            var lpMax = 60;
+            if (termNum === 5) lpMax = 75;
+            else if (termNum === 10) lpMax = 70;
+            else if (termNum === 15) lpMax = 65;
+            return {
+                min: 1,
+                max: lpMax,
+                name: labelName + '（' + termNum + '年繳）',
+                note: '',
+                isCrisisTerm: true
+            };
+        }
+
+        // 4. 醫療計劃（實際年齡 0 歲[滿 15 日]–80 歲 ＝ 下次生日年齡 1–81 歲；82–100 歲僅限續保）
+        if (ctx.isVCareSup || ctx.isPrime || ctx.isFamily || ctx.isVcan || ctx.isCare) {
+            return {
+                min: 1,
+                max: 81,
+                name: labelName,
+                note: '',
+                isMedical: true
+            };
+        }
+
+        // 預設保險計劃範圍
+        return {
+            min: 1,
+            max: 80,
+            name: labelName,
+            note: ''
+        };
+    }
+
+    /**
+     * 更新輸入框下方紅色錯誤提示框、外框樣式及右側試算結果卡片
+     */
+    function setCalcAgeErrorState(isError, message, ctx, rule) {
+        try {
+            var ageInput = document.getElementById('calcAge');
+            if (!ageInput) return;
+
+            // 自動在 #calcAge 正下方建立或取得錯誤訊息區塊
+            var errBox = document.getElementById('calcAgeError');
+            if (!errBox) {
+                errBox = document.createElement('div');
+                errBox.id = 'calcAgeError';
+                errBox.setAttribute('role', 'alert');
+                if (ageInput.parentNode) {
+                    ageInput.parentNode.insertBefore(errBox, ageInput.nextSibling);
+                }
+            }
+
+            var errBorderClasses = ['border-red-500', 'bg-red-50', 'focus:border-red-500', 'focus:ring-red-200'];
+            var promoIds = ['promoBanner', 'promoDetailsList', 'crisisComparisonContainer'];
+            var copyBtn = document.getElementById('copyResultBtn');
+
+            if (isError) {
+                // 顯示內嵌紅色錯誤提示框並把輸入框轉紅
+                errBox.className = 'mt-2 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold leading-relaxed';
+                errBox.textContent = '⚠️ ' + message;
+                for (var i = 0; i < errBorderClasses.length; i++) {
+                    ageInput.classList.add(errBorderClasses[i]);
+                }
+
+                // 清空右側主金額顯示，避免殘留錯誤或舊保費
+                var cardTitleEl = document.getElementById('cardMainTitle');
+                if (cardTitleEl) cardTitleEl.innerText = '不符合投保年齡 · ' + (ctx.pName || '');
+
+                var annualIds = ['valAnnualText', 'calcAnnualDisplay'];
+                for (var a = 0; a < annualIds.length; a++) {
+                    var annEl = document.getElementById(annualIds[a]);
+                    if (annEl) annEl.innerText = '不符合投保年齡';
+                }
+
+                var monthlyIds = ['valMonthlyText', 'calcMonthlyDisplay'];
+                for (var m = 0; m < monthlyIds.length; m++) {
+                    var monEl = document.getElementById(monthlyIds[m]);
+                    if (monEl) monEl.innerText = '--';
+                }
+
+                // 清除底部比較清單，避免誤導
+                var listIds = ['ageBreakdownList', 'payTermBreakdownList', 'rateTypeBreakdownList'];
+                for (var l = 0; l < listIds.length; l++) {
+                    var listEl = document.getElementById(listIds[l]);
+                    if (listEl) listEl.innerHTML = '';
+                }
+
+                // 暫時隱藏優惠折算與年期比較卡片（記錄原有 display 狀態）
+                for (var pIdx = 0; pIdx < promoIds.length; pIdx++) {
+                    var pEl = document.getElementById(promoIds[pIdx]);
+                    if (pEl && pEl.getAttribute('data-age-err-hidden') !== '1') {
+                        pEl.setAttribute('data-prev-display', pEl.style.display || '');
+                        pEl.setAttribute('data-age-err-hidden', '1');
+                        pEl.style.display = 'none';
+                    }
+                }
+
+                // 重置快取試算結果並停用「複製結果」按鈕
+                if (typeof currentCalcResult !== 'undefined' && currentCalcResult) {
+                    currentCalcResult.annual = 0;
+                    currentCalcResult.monthly = 0;
+                }
+                if (copyBtn) {
+                    copyBtn.disabled = true;
+                    copyBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            } else {
+                // 恢復正常樣式並隱藏錯誤框
+                errBox.className = 'hidden mt-2 p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold leading-relaxed';
+                errBox.textContent = '';
+                for (var j = 0; j < errBorderClasses.length; j++) {
+                    ageInput.classList.remove(errBorderClasses[j]);
+                }
+// 還原被錯誤狀態覆蓋的主標題，讓後續邏輯重新寫入正確標題
+                var cardTitleResetEl = document.getElementById('cardMainTitle');
+                if (cardTitleResetEl && cardTitleResetEl.innerText.indexOf('不符合投保年齡') !== -1) {
+                    cardTitleResetEl.innerText = '--';
+                }
+                // 僅還原曾被年齡錯誤隱藏的區塊
+                for (var qIdx = 0; qIdx < promoIds.length; qIdx++) {
+                    var qEl = document.getElementById(promoIds[qIdx]);
+                    if (qEl && qEl.getAttribute('data-age-err-hidden') === '1') {
+                        qEl.style.display = qEl.getAttribute('data-prev-display') || '';
+                        qEl.removeAttribute('data-age-err-hidden');
+                        qEl.removeAttribute('data-prev-display');
+                    }
+                }
+
+                if (copyBtn) {
+                    copyBtn.disabled = false;
+                    copyBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        } catch (err) {
+            console.error('setCalcAgeErrorState error:', err);
+        }
+    }
+
+    /**
+     * 動態修正「投保年齡 (下次生日 X-Y歲)」標籤字眼並驗證原始輸入值
+     * 通過驗證回傳整數年齡；失敗則顯示錯誤訊息並回傳 null
+     */
+    function validateCalcAgeAndSyncLabel(ctx) {
+        try {
+            var ageInput = document.getElementById('calcAge');
+            if (!ageInput) return null;
+
+            // 若輸入框未綁定 oninput，自動補綁即時驗證
+            if (!ageInput.getAttribute('oninput') && !ageInput.getAttribute('data-age-input-bound')) {
+                ageInput.setAttribute('data-age-input-bound', '1');
+                ageInput.addEventListener('input', function () {
+                    if (typeof runPremiumQuery === 'function') runPremiumQuery();
+                });
+            }
+
+            var rule = getCalcPlanAgeRule(ctx);
+
+            // 同步更新輸入框 min/max 與上方標籤文字（移除所有 0- 字眼）
+            ageInput.setAttribute('min', String(rule.min));
+            ageInput.setAttribute('max', String(rule.max));
+            var ageLabel = document.getElementById('ageLabel') ||
+                           document.querySelector('label[for="calcAge"]') ||
+                           (ageInput.parentElement ? ageInput.parentElement.querySelector('label') : null);
+            if (ageLabel) {
+                var suffix = rule.note ? '・' + rule.note : '';
+                ageLabel.textContent = '投保年齡 (下次生日 ' + rule.min + '-' + rule.max + '歲' + suffix + ')';
+            }
+
+            // 讀取原始字串，避免 parseInt("0") || 30 把 0 歲默默吃掉
+            var rawAgeStr = String(ageInput.value === undefined || ageInput.value === null ? '' : ageInput.value).trim();
+            if (rawAgeStr === '') {
+                setCalcAgeErrorState(true, '請輸入投保年齡（下次生日 ' + rule.min + ' 至 ' + rule.max + ' 歲，不設 0 歲）。', ctx, rule);
+                return null;
+            }
+            if (!/^\d+$/.test(rawAgeStr)) {
+                setCalcAgeErrorState(true, '請輸入有效的整數年齡（下次生日 ' + rule.min + ' 至 ' + rule.max + ' 歲，不設 0 歲）。', ctx, rule);
+                return null;
+            }
+
+            var parsedAge = parseInt(rawAgeStr, 10);
+
+            // 1. 專門攔截 0 歲
+            if (parsedAge === 0) {
+                var zeroMsg = rule.min === 1
+                    ? '下次生日年齡不設 0 歲！出生滿 15 日之新生兒請輸入 1 歲（本計劃範圍：1 至 ' + rule.max + ' 歲）。'
+                    : '下次生日年齡不設 0 歲！「' + rule.name + '」投保年齡須為 ' + rule.min + ' 至 ' + rule.max + ' 歲。';
+                setCalcAgeErrorState(true, zeroMsg, ctx, rule);
+                return null;
+            }
+
+            // 2. 低於最低投保年齡（如童步守護 / 自主保 < 19 歲）
+            if (parsedAge < rule.min) {
+                var lowMsg = rule.customMsg
+                    ? rule.customMsg + '（目前輸入：' + parsedAge + ' 歲）。'
+                    : '低於最低投保年齡！「' + rule.name + '」須為下次生日 ' + rule.min + ' 至 ' + rule.max + ' 歲（目前輸入：' + parsedAge + ' 歲）。';
+                setCalcAgeErrorState(true, lowMsg, ctx, rule);
+                return null;
+            }
+
+            // 3. 超出最高投保年齡
+            if (parsedAge > rule.max) {
+                var highMsg = '';
+                if (rule.customMsg) {
+                    highMsg = rule.customMsg + '（目前輸入：' + parsedAge + ' 歲）。';
+                } else if (rule.isMedical) {
+                    highMsg = '超出投保年齡上限！「' + rule.name + '」新單最高投保年齡為下次生日 ' + rule.max + ' 歲（82-100 歲僅適用於續保，目前輸入：' + parsedAge + ' 歲）。';
+                } else if (rule.isCrisisTerm) {
+                    highMsg = '超出投保年齡上限！「' + rule.name + '」最高投保年齡為下次生日 ' + rule.max + ' 歲（目前輸入：' + parsedAge + ' 歲），請調低年齡或改選較短繳費年期。';
+                } else {
+                    highMsg = '超出投保年齡上限！「' + rule.name + '」最高投保年齡為下次生日 ' + rule.max + ' 歲（目前輸入：' + parsedAge + ' 歲）。';
+                }
+                setCalcAgeErrorState(true, highMsg, ctx, rule);
+                return null;
+            }
+
+            setCalcAgeErrorState(false, '', ctx, rule);
+            return parsedAge;
+        } catch (err) {
+            console.error('validateCalcAgeAndSyncLabel error:', err);
+            return null;
+        }
+    }
+
+    // 統一進行全計劃下次生日年齡驗證及標籤字眼更新（取代舊有 alert 彈窗）
+    var _prodSelectEl = document.getElementById('calcProduct');
+    var _prodVal = _prodSelectEl ? _prodSelectEl.value : '';
+    var _selectedCrisisRider = document.querySelector('input[name="crisisRiderRadio"]:checked');
+    var _isKidSelected = !!(isCrisis && _selectedCrisisRider && (_selectedCrisisRider.value === 'child' || _selectedCrisisRider.value === 'kid'));
+    var _isVCareSup = (_prodVal === 'vcare_supreme') || (typeof pName === 'string' && pName.indexOf('優越版') !== -1);
+
+    var validatedAge = validateCalcAgeAndSyncLabel({
+        isMyTerm: (typeof isMyTerm !== 'undefined' && isMyTerm),
+        isLifePromise: (typeof isLifePromise !== 'undefined' && isLifePromise),
+        isCrisis: (typeof isCrisis !== 'undefined' && isCrisis),
+        isKidSelected: _isKidSelected,
+        isPrime: (typeof isPrime !== 'undefined' && isPrime),
+        isFamily: (typeof isFamily !== 'undefined' && isFamily),
+        isVcan: (typeof isVcan !== 'undefined' && isVcan),
+        isCare: (typeof isCare !== 'undefined' && isCare),
+        isVCareSup: _isVCareSup,
+        payTerm: (typeof payTerm !== 'undefined' ? payTerm : ''),
+        pName: (typeof pName !== 'undefined' ? pName : '')
+    });
+    if (validatedAge === null) return;
+    age = validatedAge;
+
     if (isMyTerm) {
         var isSmk = (rateType === 'standard');
         annual = calcMyTermPremium(age, gender, payTerm, isSmk, baseHkdSum);
@@ -4002,22 +4292,8 @@ var isVcan = (p.indexOf('vcansurance') !== -1 || p.indexOf('vcan') !== -1 || pNa
         annual = calcLifePromisePremium(age, gender, payTerm, isSmk2, baseHkdSum);
         if (curr === 'USD') annual = annual / 7.8;
     } else if (isCrisis) {
-        // 🛑 檢查危疾應援保投保年齡上限限制
-        var maxAgeLimit = 70;
-        if (payTerm === '30' || payTerm === '25') maxAgeLimit = 50;
-        else if (payTerm === '20') maxAgeLimit = 55;
-        else if (payTerm === '15') maxAgeLimit = 60;
+        var isPro = (p.indexOf('pro') !== -1 || pName.indexOf('升級') !== -1);
 
-        if (age > maxAgeLimit) {
-            alert('⚠️ 投保年齡限制提示：\n危疾應援保 ' + payTerm + ' 年繳款之最高投保年齡為 ' + maxAgeLimit + ' 歲。\n（當前輸入年齡：' + age + ' 歲）');
-            annual = 0;
-            // 清空或更新畫面上的保費顯示為 0 或提示文字
-            var annDisplay = document.getElementById('calcAnnualDisplay');
-            var monDisplay = document.getElementById('calcMonthlyDisplay');
-            if (annDisplay) annDisplay.innerText = '超出投保年齡';
-            if (monDisplay) monDisplay.innerText = '-';
-            return;
-        }
 
         var isPro = (p.indexOf('pro') !== -1 || pName.indexOf('升級') !== -1);
        if (typeof calcCrisisFullPremium === 'function') {
